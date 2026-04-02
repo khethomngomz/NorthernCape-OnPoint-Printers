@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>On Point Printers · Our Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  :root {
+    --blue: #1d6fca;
+    --green: #16a34a;
+    --red: #dc2626;
+    --orange: #ea580c;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'DM Sans',sans-serif; background:#f9f7f4; color:#1a1a1a; overflow-x:hidden; }
+
+  body::before {
+    content:''; position:fixed; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:9999; opacity:.4;
+  }
+
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background:#f0ede8; }
+  ::-webkit-scrollbar-thumb { background:linear-gradient(var(--blue),var(--orange)); border-radius:99px; }
+
+  /* ── NAV ── */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:16px 32px; display:flex; justify-content:space-between; align-items:center;
+    background:rgba(255,255,255,0.08); backdrop-filter:blur(24px) saturate(1.8);
+    border-bottom:1px solid rgba(255,255,255,0.2); transition:background .4s;
+  }
+  nav.scrolled { background:rgba(255,255,255,0.93); border-bottom-color:#e5e7eb; }
+  .nav-logo {
+    font-family:'Bebas Neue',sans-serif; font-size:clamp(1.4rem,3vw,1.8rem);
+    letter-spacing:.1em; text-decoration:none;
+    background:linear-gradient(90deg,var(--blue),var(--green),var(--orange));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .nav-links { display:flex; gap:24px; align-items:center; }
+  .nav-links a {
+    font-size:.85rem; font-weight:500; letter-spacing:.06em; text-transform:uppercase;
+    color:rgba(255,255,255,.85); text-decoration:none; transition:color .2s;
+  }
+  nav.scrolled .nav-links a { color:#444; }
+  .nav-links a:hover, .nav-links a.active { color:var(--orange) !important; }
+  .nav-cta {
+    background:linear-gradient(135deg,var(--orange),var(--red));
+    color:#fff !important; padding:8px 22px; border-radius:50px;
+    font-weight:600 !important; box-shadow:0 4px 20px rgba(234,88,12,.35);
+    transition:transform .2s,box-shadow .2s !important;
+  }
+  .nav-cta:hover { transform:translateY(-2px) !important; box-shadow:0 8px 28px rgba(234,88,12,.45) !important; }
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+  .hamburger span { width:26px; height:2px; background:#fff; border-radius:2px; transition:.3s; }
+  nav.scrolled .hamburger span { background:#333; }
+  @media(max-width:768px) {
+    .hamburger { display:flex; }
+    .nav-links {
+      display:none; flex-direction:column; gap:0;
+      position:absolute; top:100%; left:0; right:0;
+      background:rgba(255,255,255,.97); backdrop-filter:blur(20px);
+      padding:16px 0; border-bottom:2px solid var(--orange);
+    }
+    .nav-links.open { display:flex; }
+    .nav-links a { color:#222 !important; padding:12px 32px; font-size:.9rem; border-bottom:1px solid #f0ede8; }
+    .nav-cta { margin:12px 32px; text-align:center; }
+  }
+
+  /* ── SERVICES HERO ── */
+  .services-hero {
+    min-height:65vh; position:relative; overflow:hidden;
+    display:flex; align-items:flex-end;
+    background:
+      linear-gradient(135deg,rgba(220,38,38,.82) 0%,rgba(29,111,202,.62) 45%,rgba(234,88,12,.78) 100%),
+      url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80') center/cover no-repeat;
+  }
+  .services-hero::after {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:140px;
+    background:linear-gradient(to top,#f9f7f4,transparent);
+  }
+  .hero-content {
+    position:relative; z-index:2;
+    padding:clamp(100px,12vw,160px) clamp(20px,6vw,80px) 80px;
+    max-width:1300px; margin:0 auto; width:100%;
+  }
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,.18); backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.35); border-radius:50px;
+    padding:7px 18px; font-size:.78rem; font-weight:600;
+    letter-spacing:.12em; text-transform:uppercase; color:#fff;
+    margin-bottom:22px; animation:fadeUp .7s ease both;
+  }
+  .hero-badge span { width:8px; height:8px; border-radius:50%; background:#fbbf24; animation:pulse 2s infinite; }
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.4);}}
+  .hero-content h1 {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(3.8rem,10vw,8rem);
+    line-height:.92; letter-spacing:.03em; color:#fff;
+    animation:fadeUp .7s .15s ease both;
+  }
+  .hero-content h1 em { font-family:'Playfair Display',serif; font-style:italic; color:#fbbf24; }
+  .hero-content .hero-sub {
+    font-size:clamp(.95rem,1.8vw,1.2rem); font-weight:300; color:rgba(255,255,255,.88);
+    max-width:500px; line-height:1.65; margin-top:18px;
+    animation:fadeUp .7s .3s ease both;
+  }
+  .hero-chips {
+    display:flex; flex-wrap:wrap; gap:10px; margin-top:28px;
+    animation:fadeUp .7s .45s ease both;
+  }
+  .hero-chip {
+    background:rgba(255,255,255,.18); backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.3); border-radius:50px;
+    padding:8px 18px; font-size:.8rem; font-weight:600; color:#fff;
+    letter-spacing:.06em;
+  }
+  .breadcrumb {
+    position:absolute; top:88px; left:clamp(20px,6vw,80px); z-index:3;
+    display:flex; align-items:center; gap:8px;
+    font-size:.72rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+    color:rgba(255,255,255,.6); animation:fadeUp .6s ease both;
+  }
+  .breadcrumb a { color:rgba(255,255,255,.6); text-decoration:none; transition:color .2s; }
+  .breadcrumb a:hover { color:#fbbf24; }
+  .breadcrumb .bc-sep { color:rgba(255,255,255,.4); }
+  .breadcrumb .bc-cur { color:#fbbf24; }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap { overflow:hidden; background:linear-gradient(90deg,var(--blue),var(--green),var(--red),var(--orange)); padding:14px 0; }
+  .marquee { display:flex; gap:60px; width:max-content; animation:marquee 30s linear infinite; }
+  .marquee:hover { animation-play-state:paused; }
+  .marquee-item { font-family:'Bebas Neue'; font-size:1.1rem; letter-spacing:.2em; color:rgba(255,255,255,.85); white-space:nowrap; }
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:.72rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--orange); margin-bottom:16px;
+  }
+  .section-label::before { content:''; width:28px; height:2px; background:linear-gradient(90deg,var(--orange),var(--red)); border-radius:2px; }
+
+  /* ── INTRO STRIP ── */
+  .intro-strip {
+    max-width:1300px; margin:0 auto;
+    padding:0 clamp(16px,5vw,80px);
+    margin-top:-20px; position:relative; z-index:10;
+  }
+  .intro-card {
+    background:rgba(255,255,255,.85); backdrop-filter:blur(16px);
+    border:1.5px solid rgba(255,255,255,.9); border-radius:24px;
+    padding:28px 32px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:20px;
+    box-shadow:0 16px 50px rgba(0,0,0,.1);
+  }
+  .intro-card h2 { font-family:'Bebas Neue'; font-size:clamp(1.6rem,3vw,2.4rem); color:#1a1a1a; margin-bottom:6px; }
+  .intro-card p { color:#666; font-size:.95rem; max-width:500px; line-height:1.6; }
+  .intro-pills { display:flex; gap:10px; flex-wrap:wrap; }
+  .intro-pill { padding:10px 18px; border-radius:50px; font-size:.82rem; font-weight:600; border:1.5px solid; transition:transform .2s,box-shadow .2s; }
+  .intro-pill:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(0,0,0,.1); }
+  .ip-b { background:#eff6ff; color:var(--blue); border-color:#bfdbfe; }
+  .ip-g { background:#f0fdf4; color:var(--green); border-color:#bbf7d0; }
+  .ip-o { background:#fff7ed; color:var(--orange); border-color:#fed7aa; }
+
+  /* ── CATEGORY SECTION WRAPPER ── */
+  .cat-section { padding:clamp(50px,7vw,90px) clamp(16px,5vw,80px); max-width:1300px; margin:0 auto; }
+  .cat-header { display:flex; align-items:center; gap:16px; margin-bottom:36px; flex-wrap:wrap; }
+  .cat-icon-wrap {
+    width:64px; height:64px; border-radius:18px; display:flex; align-items:center; justify-content:center;
+    font-size:1.8rem; flex-shrink:0; border:1.5px solid;
+    background:rgba(255,255,255,.8); backdrop-filter:blur(10px);
+  }
+  .cat-header h2 {
+    font-family:'Bebas Neue'; font-size:clamp(2rem,4vw,3.2rem);
+    line-height:1; letter-spacing:.04em;
+  }
+  .cat-header p { color:#666; font-size:.9rem; margin-top:4px; max-width:500px; }
+
+  /* ── PRINTING & OFFICE ── */
+  .office-section {
+    background:linear-gradient(160deg,#fff 0%,#eff6ff 50%,#fff 100%);
+    padding:clamp(50px,7vw,90px) clamp(16px,5vw,80px);
+  }
+  .office-inner { max-width:1300px; margin:0 auto; }
+  .office-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  @media(max-width:900px){ .office-grid { grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:480px){ .office-grid { grid-template-columns:1fr; } }
+  .office-card {
+    background:rgba(255,255,255,.8); backdrop-filter:blur(10px);
+    border:1.5px solid rgba(255,255,255,.9); border-radius:20px;
+    padding:26px 22px; position:relative; overflow:hidden;
+    box-shadow:0 4px 20px rgba(0,0,0,.06);
+    transition:transform .28s,box-shadow .28s,border-color .28s;
+  }
+  .office-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg,var(--blue),#60a5fa); border-radius:4px 4px 0 0; }
+  .office-card:hover { transform:translateY(-6px); box-shadow:0 20px 44px rgba(29,111,202,.16); border-color:rgba(29,111,202,.3); }
+  .office-card .oc-icon { font-size:2.4rem; margin-bottom:14px; display:block; transition:transform .25s; }
+  .office-card:hover .oc-icon { transform:scale(1.12); }
+  .office-card h3 { font-weight:700; font-size:1.05rem; margin-bottom:8px; }
+  .office-card p { font-size:.82rem; color:#777; line-height:1.55; }
+  .office-note { margin-top:20px; font-size:.82rem; color:#999; font-style:italic; display:flex; align-items:center; gap:8px; }
+
+  /* ── PROMOTIONAL HERO ── */
+  .promo-section {
+    position:relative; overflow:hidden;
+    background:
+      linear-gradient(to bottom right,rgba(22,163,74,.88) 0%,rgba(29,111,202,.55) 60%,rgba(0,0,0,.6) 100%),
+      url('https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=1600&q=80') center/cover no-repeat;
+    padding:clamp(60px,8vw,100px) clamp(16px,5vw,80px);
+  }
+  .promo-section::before {
+    content:''; position:absolute; top:-100px; right:-100px;
+    width:500px; height:500px; border-radius:50%;
+    background:radial-gradient(circle,rgba(234,88,12,.2) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .promo-inner { max-width:1300px; margin:0 auto; position:relative; z-index:1; }
+  .promo-section .section-label { color:#4ade80; }
+  .promo-section .section-label::before { background:linear-gradient(90deg,#4ade80,#60a5fa); }
+  .promo-title { font-family:'Bebas Neue'; font-size:clamp(2.5rem,5.5vw,5rem); color:#fff; line-height:.95; margin-bottom:44px; }
+  .promo-title em { font-family:'Playfair Display'; font-style:italic; color:#fbbf24; }
+  .promo-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  @media(max-width:900px){ .promo-grid { grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:480px){ .promo-grid { grid-template-columns:1fr; } }
+  .promo-card {
+    background:rgba(255,255,255,.14); backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,.28); border-radius:18px;
+    padding:22px 18px;
+    transition:background .25s,border-color .25s,transform .25s;
+  }
+  .promo-card:hover { background:rgba(255,255,255,.24); border-color:rgba(255,255,255,.55); transform:translateY(-5px); }
+  .promo-card .pc-icon { font-size:2.2rem; margin-bottom:12px; display:block; transition:transform .25s; }
+  .promo-card:hover .pc-icon { transform:scale(1.15) rotate(-3deg); }
+  .promo-card h3 { font-weight:700; font-size:.97rem; color:#fff; margin-bottom:6px; }
+  .promo-card p { font-size:.78rem; color:rgba(255,255,255,.68); line-height:1.5; }
+
+  /* ── LARGE FORMAT ── */
+  .largeformat-section {
+    background:#f9f7f4;
+    padding:clamp(60px,8vw,100px) clamp(16px,5vw,80px);
+  }
+  .largeformat-inner { max-width:1300px; margin:0 auto; }
+  .lf-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:16px; }
+  @media(max-width:768px){ .lf-grid { grid-template-columns:1fr; } }
+  .lf-card {
+    border-radius:24px; overflow:hidden; position:relative;
+    aspect-ratio:4/3; box-shadow:0 12px 40px rgba(0,0,0,.16);
+    transition:transform .3s,box-shadow .3s;
+  }
+  .lf-card:hover { transform:translateY(-8px); box-shadow:0 28px 60px rgba(0,0,0,.24); }
+  .lf-card img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+  .lf-card:hover img { transform:scale(1.08); }
+  .lf-overlay { position:absolute; inset:0; }
+  .lf-body { position:absolute; bottom:0; left:0; right:0; padding:24px 22px; }
+  .lf-body .lf-icon { font-size:2rem; display:block; margin-bottom:8px; }
+  .lf-body h3 { font-family:'Bebas Neue'; font-size:1.6rem; color:#fff; letter-spacing:.04em; margin-bottom:8px; }
+  .lf-body p { font-size:.82rem; color:rgba(255,255,255,.8); line-height:1.5; }
+  .lf-tag {
+    position:absolute; top:14px; right:14px;
+    background:rgba(220,38,38,.6); backdrop-filter:blur(8px);
+    border:1px solid rgba(252,165,165,.3); border-radius:50px;
+    padding:5px 13px; font-size:.68rem; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase; color:#fff;
+  }
+
+  /* ── DESIGN SERVICES ── */
+  .design-section {
+    background:linear-gradient(160deg,#fff 0%,#fff7ed 50%,#fff 100%);
+    padding:clamp(60px,8vw,100px) clamp(16px,5vw,80px);
+  }
+  .design-inner { max-width:1300px; margin:0 auto; }
+  .design-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:center; }
+  @media(max-width:768px){ .design-grid { grid-template-columns:1fr; } }
+  .design-img-wrap { position:relative; border-radius:28px; overflow:hidden; aspect-ratio:4/3; box-shadow:0 30px 70px rgba(0,0,0,.16); }
+  .design-img-wrap img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+  .design-img-wrap:hover img { transform:scale(1.04); }
+  .design-img-wrap::after { content:''; position:absolute; inset:0; background:linear-gradient(to top,rgba(234,88,12,.6) 0%,transparent 55%); }
+  .design-img-label {
+    position:absolute; bottom:22px; left:22px; right:22px; z-index:2;
+    background:rgba(255,255,255,.18); backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,.3); border-radius:14px;
+    padding:16px 18px;
+  }
+  .design-img-label h4 { color:#fff; font-weight:700; font-size:.97rem; }
+  .design-img-label p { color:rgba(255,255,255,.75); font-size:.78rem; margin-top:3px; }
+  .design-text h2 { font-family:'Bebas Neue'; font-size:clamp(2.5rem,4.5vw,4rem); line-height:1; margin-bottom:24px; background:linear-gradient(135deg,var(--orange),var(--red)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .design-text p { color:#555; line-height:1.8; font-size:.97rem; margin-bottom:20px; }
+  .design-items { display:flex; flex-direction:column; gap:12px; }
+  .design-item {
+    background:rgba(255,255,255,.78); backdrop-filter:blur(8px);
+    border:1.5px solid #fed7aa; border-radius:16px;
+    padding:18px 20px; display:flex; align-items:flex-start; gap:14px;
+    transition:transform .22s,box-shadow .22s,border-color .22s;
+    box-shadow:0 2px 10px rgba(0,0,0,.04);
+  }
+  .design-item:hover { transform:translateX(5px); box-shadow:0 8px 26px rgba(234,88,12,.14); border-color:var(--orange); }
+  .design-item .di-icon { font-size:1.6rem; flex-shrink:0; }
+  .design-item h4 { font-weight:700; font-size:.95rem; margin-bottom:3px; }
+  .design-item p { font-size:.8rem; color:#777; line-height:1.5; }
+
+  /* ── TARGET MARKET / ADVANTAGE ── */
+  .market-section {
+    position:relative; overflow:hidden;
+    background:
+      linear-gradient(135deg,rgba(22,163,74,.88) 0%,rgba(29,111,202,.7) 60%,rgba(0,0,0,.55) 100%),
+      url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1600&q=80') center/cover no-repeat fixed;
+    padding:clamp(60px,8vw,100px) clamp(16px,5vw,80px);
+  }
+  .market-inner { max-width:1300px; margin:0 auto; }
+  .market-inner h2 { font-family:'Bebas Neue'; font-size:clamp(2.5rem,5vw,4.5rem); color:#fff; margin-bottom:40px; }
+  .market-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  @media(max-width:768px){ .market-grid { grid-template-columns:1fr; } }
+  .market-panel {
+    background:rgba(255,255,255,.13); backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.25); border-radius:24px;
+    padding:32px 28px;
+  }
+  .market-panel h3 { font-family:'Bebas Neue'; font-size:1.8rem; color:#fff; margin-bottom:6px; display:flex; align-items:center; gap:10px; }
+  .market-panel ul { list-style:none; margin-top:20px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media(max-width:500px){ .market-panel ul { grid-template-columns:1fr; } }
+  .market-panel ul li {
+    display:flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,.1); border-radius:10px;
+    padding:10px 14px; color:rgba(255,255,255,.88); font-size:.85rem;
+    transition:background .2s,transform .2s;
+  }
+  .market-panel ul li:hover { background:rgba(255,255,255,.2); transform:translateX(3px); }
+  .market-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .market-panel .adv-note { margin-top:20px; padding-top:18px; border-top:1px solid rgba(255,255,255,.15); font-size:.82rem; color:rgba(255,255,255,.65); font-style:italic; line-height:1.6; }
+
+  /* ── COMMUNITY BANNER ── */
+  .community-banner {
+    background:linear-gradient(160deg,#0f172a 0%,#14532d 55%,#1c0a00 100%);
+    padding:clamp(50px,6vw,80px) clamp(16px,5vw,80px);
+  }
+  .community-inner { max-width:1300px; margin:0 auto; display:grid; grid-template-columns:auto 1fr; gap:32px; align-items:center; }
+  @media(max-width:600px){ .community-inner { grid-template-columns:1fr; text-align:center; } }
+  .community-inner .cb-graphic { font-size:5rem; }
+  .community-inner h3 { font-family:'Bebas Neue'; font-size:clamp(1.8rem,4vw,3.2rem); color:#fff; line-height:1.05; margin-bottom:12px; }
+  .community-inner h3 em { font-family:'Playfair Display'; font-style:italic; color:#4ade80; }
+  .community-inner p { color:rgba(255,255,255,.7); font-size:.95rem; line-height:1.7; max-width:600px; margin-bottom:20px; }
+  .cb-chips { display:flex; flex-wrap:wrap; gap:10px; }
+  @media(max-width:600px){ .cb-chips { justify-content:center; } }
+  .cb-chip {
+    padding:8px 18px; border-radius:50px; font-size:.8rem; font-weight:600;
+    border:1px solid; transition:transform .2s;
+  }
+  .cb-chip:hover { transform:translateY(-2px); }
+  .cb-chip.cc-b { background:rgba(29,111,202,.35); border-color:rgba(147,197,253,.3); color:#bfdbfe; }
+  .cb-chip.cc-g { background:rgba(22,163,74,.35); border-color:rgba(134,239,172,.3); color:#bbf7d0; }
+  .cb-chip.cc-r { background:rgba(220,38,38,.35); border-color:rgba(252,165,165,.3); color:#fecaca; }
+
+  /* ── CONTACT ── */
+  .contact-hero {
+    position:relative; overflow:hidden; min-height:480px; display:flex; align-items:center;
+    background:
+      linear-gradient(to right,rgba(29,111,202,.92) 0%,rgba(220,38,38,.6) 50%,rgba(234,88,12,.75) 100%),
+      url('https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=1600&q=80') center/cover no-repeat;
+  }
+  .contact-inner { position:relative; z-index:2; max-width:1300px; margin:0 auto; padding:80px clamp(16px,5vw,80px); width:100%; }
+  .contact-inner h2 { font-family:'Bebas Neue'; font-size:clamp(2.8rem,6vw,5.5rem); color:#fff; margin-bottom:8px; line-height:1; }
+  .contact-inner > p { color:rgba(255,255,255,.8); font-size:1rem; margin-bottom:42px; }
+  .contact-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  @media(max-width:1000px){ .contact-cards { grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:540px){ .contact-cards { grid-template-columns:1fr; } }
+  .cc {
+    background:rgba(255,255,255,.15); backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.28); border-radius:18px; padding:24px 20px;
+    transition:background .25s,border-color .25s,transform .25s;
+  }
+  .cc:hover { background:rgba(255,255,255,.26); border-color:rgba(255,255,255,.58); transform:translateY(-4px); }
+  .cc-top { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .cc-ico { font-size:1.5rem; }
+  .cc-lbl { font-size:.7rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:rgba(255,255,255,.6); }
+  .cc p { color:#fff; font-size:.9rem; line-height:1.6; font-weight:500; }
+
+  /* ── FOOTER ── */
+  footer { background:#0a0a0a; padding:40px clamp(16px,5vw,80px) 28px; }
+  .footer-inner { max-width:1300px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:20px; }
+  .footer-logo { font-family:'Bebas Neue'; font-size:1.8rem; letter-spacing:.1em; background:linear-gradient(90deg,var(--blue),var(--green),var(--orange)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-decoration:none; }
+  .footer-inner p { color:#555; font-size:.82rem; }
+  .footer-tags { display:flex; gap:8px; flex-wrap:wrap; }
+  .ftag { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:50px; padding:5px 14px; font-size:.72rem; color:#666; }
+  .fdiv { border:none; border-top:1px solid #1a1a1a; margin:20px 0; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+  .reveal { opacity:0; transform:translateY(32px); transition:opacity .65s ease,transform .65s ease; }
+  .reveal.in-view { opacity:1; transform:none; }
+  .d1{transition-delay:.1s;} .d2{transition-delay:.2s;} .d3{transition-delay:.3s;} .d4{transition-delay:.4s;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="onpoint-printers.html" class="nav-logo">ON POINT PRINTERS</a>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="onpoint-printers.html">Home</a>
+    <a href="onpoint-about.html">About</a>
+    <a href="#" class="active">Services</a>
+    <a href="onpoint-printers.html#market">Clients</a>
+    <a href="#contact" class="nav-cta">Get a Quote</a>
+  </div>
+</nav>
+
+<!-- SERVICES HERO -->
+<div class="services-hero">
+  <div class="breadcrumb">
+    <a href="onpoint-printers.html">Home</a>
+    <span class="bc-sep">›</span>
+    <span class="bc-cur">Services</span>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><span></span>Full-Service Printing · Branding · Design</div>
+    <h1>OUR <em>Services</em></h1>
+    <p class="hero-sub">From everyday office copies to full vehicle wraps — professional, reliable and affordable. Right here in Olifantshoek.</p>
+    <div class="hero-chips">
+      <span class="hero-chip">📄 Office Printing</span>
+      <span class="hero-chip">👕 Promotional</span>
+      <span class="hero-chip">🚗 Vehicle Branding</span>
+      <span class="hero-chip">🎨 Graphic Design</span>
+      <span class="hero-chip">🎓 Graduation</span>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span class="marquee-item">T-SHIRT PRINTING</span><span class="marquee-item">·</span>
+    <span class="marquee-item">VEHICLE BRANDING</span><span class="marquee-item">·</span>
+    <span class="marquee-item">BANNERS & FLAGS</span><span class="marquee-item">·</span>
+    <span class="marquee-item">MUG PRINTING</span><span class="marquee-item">·</span>
+    <span class="marquee-item">GRAPHIC DESIGN</span><span class="marquee-item">·</span>
+    <span class="marquee-item">EMBROIDERY</span><span class="marquee-item">·</span>
+    <span class="marquee-item">FUNERAL PROGRAMS</span><span class="marquee-item">·</span>
+    <span class="marquee-item">CERTIFICATES</span><span class="marquee-item">·</span>
+    <span class="marquee-item">LOGO DESIGN</span><span class="marquee-item">·</span>
+    <span class="marquee-item">COPYING & SCANNING</span><span class="marquee-item">·</span>
+    <span class="marquee-item">T-SHIRT PRINTING</span><span class="marquee-item">·</span>
+    <span class="marquee-item">VEHICLE BRANDING</span><span class="marquee-item">·</span>
+    <span class="marquee-item">BANNERS & FLAGS</span><span class="marquee-item">·</span>
+    <span class="marquee-item">MUG PRINTING</span><span class="marquee-item">·</span>
+    <span class="marquee-item">GRAPHIC DESIGN</span><span class="marquee-item">·</span>
+    <span class="marquee-item">EMBROIDERY</span><span class="marquee-item">·</span>
+    <span class="marquee-item">FUNERAL PROGRAMS</span><span class="marquee-item">·</span>
+    <span class="marquee-item">CERTIFICATES</span><span class="marquee-item">·</span>
+    <span class="marquee-item">LOGO DESIGN</span><span class="marquee-item">·</span>
+    <span class="marquee-item">COPYING & SCANNING</span>
+  </div>
+</div>
+
+<!-- INTRO STRIP -->
+<div class="intro-strip" style="padding-top:40px;padding-bottom:0;">
+  <div class="intro-card reveal">
+    <div>
+      <h2>PROFESSIONAL DIGITAL PRINTING & BRANDING</h2>
+      <p>From everyday office needs to full vehicle branding — we deliver quality, speed and care, locally in the Northern Cape.</p>
+    </div>
+    <div class="intro-pills">
+      <span class="intro-pill ip-b">📄 Copying</span>
+      <span class="intro-pill ip-g">👕 T-Shirts</span>
+      <span class="intro-pill ip-o">🚗 Branding</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     1. PRINTING & OFFICE SERVICES
+════════════════════════════════════════ -->
+<div class="office-section">
+  <div class="office-inner">
+    <div class="section-label reveal" style="color:var(--blue);">
+      <span style="background:linear-gradient(90deg,var(--blue),#60a5fa);"></span>
+      Category 01
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:36px;flex-wrap:wrap;">
+      <div style="width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1.5px solid #bfdbfe;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0;">🖨️</div>
+      <div>
+        <h2 class="reveal d1" style="font-family:'Bebas Neue';font-size:clamp(2rem,4vw,3.2rem);color:var(--blue);line-height:1;">PRINTING &amp; OFFICE SERVICES</h2>
+        <p class="reveal d2" style="color:#666;font-size:.9rem;margin-top:4px;">Everyday office solutions — walk-ins welcome</p>
+      </div>
+    </div>
+    <div class="office-grid">
+      <div class="office-card reveal">
+        <span class="oc-icon">📄</span>
+        <h3>Copying</h3>
+        <p>High-speed black &amp; white or colour copies for any volume.</p>
+      </div>
+      <div class="office-card reveal d1">
+        <span class="oc-icon">📠</span>
+        <h3>Scanning</h3>
+        <p>High-resolution digital scans delivered to email or USB.</p>
+      </div>
+      <div class="office-card reveal d2">
+        <span class="oc-icon">📧</span>
+        <h3>Emailing</h3>
+        <p>Send documents directly from our counter — quick and easy.</p>
+      </div>
+      <div class="office-card reveal d3">
+        <span class="oc-icon">⌨️</span>
+        <h3>Document Typing</h3>
+        <p>Professional typing, formatting and document preparation.</p>
+      </div>
+    </div>
+    <p class="office-note reveal">
+      <span>✦</span> Part of our everyday office solutions — walk-ins always welcome.
+    </p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     2. PROMOTIONAL & BRANDING
+════════════════════════════════════════ -->
+<div class="promo-section">
+  <div class="promo-inner">
+    <div class="section-label reveal">Category 02</div>
+    <h2 class="promo-title reveal d1">PROMOTIONAL &amp;<br><em>Branding</em> PRODUCTS</h2>
+    <div class="promo-grid">
+      <div class="promo-card reveal">
+        <span class="pc-icon">👕</span>
+        <h3>T-Shirt Printing</h3>
+        <p>Custom full-colour designs on any garment for teams, events or giveaways.</p>
+      </div>
+      <div class="promo-card reveal d1">
+        <span class="pc-icon">☕</span>
+        <h3>Mug Printing</h3>
+        <p>Branded ceramic mugs — perfect corporate or personal gifts.</p>
+      </div>
+      <div class="promo-card reveal d2">
+        <span class="pc-icon">🔑</span>
+        <h3>Key Holders</h3>
+        <p>Branded keyrings and holders — small items with big brand impact.</p>
+      </div>
+      <div class="promo-card reveal d3">
+        <span class="pc-icon">🎁</span>
+        <h3>Promotional Gifts</h3>
+        <p>Custom branded merchandise tailored to your event or campaign.</p>
+      </div>
+      <div class="promo-card reveal">
+        <span class="pc-icon">🕯️</span>
+        <h3>Funeral Programs</h3>
+        <p>Respectfully designed and printed memorial programs, done with care.</p>
+      </div>
+      <div class="promo-card reveal d1">
+        <span class="pc-icon">🧵</span>
+        <h3>Embroidery Digitizing</h3>
+        <p>Convert your logo into embroidery format for premium branded uniforms.</p>
+      </div>
+      <div class="promo-card reveal d2">
+        <span class="pc-icon">📸</span>
+        <h3>Photo Printing</h3>
+        <p>Print your photos via Bluetooth — instantly, from your phone.</p>
+      </div>
+      <div class="promo-card reveal d3">
+        <span class="pc-icon">🖼️</span>
+        <h3>Custom Gift Design</h3>
+        <p>Personalised gifts designed and printed for any special occasion.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     3. LARGE FORMAT & VEHICLE BRANDING
+════════════════════════════════════════ -->
+<div class="largeformat-section">
+  <div class="largeformat-inner">
+    <div class="section-label reveal" style="color:var(--red);"><span style="background:linear-gradient(90deg,var(--red),#f87171);"></span>Category 03</div>
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:36px;flex-wrap:wrap;">
+      <div style="width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#fff1f2,#fee2e2);border:1.5px solid #fecaca;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0;">🚛</div>
+      <div>
+        <h2 class="reveal d1" style="font-family:'Bebas Neue';font-size:clamp(2rem,4vw,3.2rem);color:var(--red);line-height:1;">LARGE FORMAT &amp; VEHICLE BRANDING</h2>
+        <p class="reveal d2" style="color:#666;font-size:.9rem;margin-top:4px;">Turn your vehicles and spaces into powerful brand statements</p>
+      </div>
+    </div>
+    <div class="lf-grid">
+      <div class="lf-card reveal">
+        <img src="https://images.unsplash.com/photo-1562424889-0a580516ad99?w=800&q=80" alt="Banners and flags" loading="lazy">
+        <div class="lf-overlay" style="background:linear-gradient(to top,rgba(220,38,38,.88) 0%,rgba(0,0,0,.1) 55%,transparent 100%);"></div>
+        <span class="lf-tag">Popular</span>
+        <div class="lf-body">
+          <span class="lf-icon">🚩</span>
+          <h3>BANNERS &amp; FLAGS</h3>
+          <p>Indoor/outdoor banners, feather flags, mesh banners — any size, any occasion.</p>
+        </div>
+      </div>
+      <div class="lf-card reveal d1">
+        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=80" alt="Vehicle branding" loading="lazy">
+        <div class="lf-overlay" style="background:linear-gradient(to top,rgba(220,38,38,.88) 0%,rgba(0,0,0,.1) 55%,transparent 100%);"></div>
+        <span class="lf-tag">Job Creator</span>
+        <div class="lf-body">
+          <span class="lf-icon">🚗</span>
+          <h3>VEHICLE BRANDING</h3>
+          <p>Full wraps, partial decals and door logos — make your fleet your best advertisement.</p>
+        </div>
+      </div>
+      <div class="lf-card reveal d2">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=80" alt="Magnetic stickers" loading="lazy">
+        <div class="lf-overlay" style="background:linear-gradient(to top,rgba(220,38,38,.88) 0%,rgba(0,0,0,.1) 55%,transparent 100%);"></div>
+        <span class="lf-tag">Flexible</span>
+        <div class="lf-body">
+          <span class="lf-icon">🧲</span>
+          <h3>MAGNETIC STICKERS</h3>
+          <p>Removable and durable magnetic signs for temporary or permanent vehicle use.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     4. DESIGN SERVICES
+════════════════════════════════════════ -->
+<div class="design-section">
+  <div class="design-inner">
+    <div class="design-grid">
+      <div class="design-img-wrap reveal">
+        <img src="https://images.unsplash.com/photo-1626785774625-0b1c2c4eab67?w=800&q=80" alt="Graphic design studio" loading="lazy">
+        <div class="design-img-label">
+          <h4>Creative Studio Services</h4>
+          <p>From concept to final print — all under one roof</p>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="section-label" style="color:var(--orange);">Category 04</div>
+        <h2 class="design-text" style="font-family:'Bebas Neue';font-size:clamp(2.5rem,4.5vw,4rem);line-height:1;margin-bottom:24px;background:linear-gradient(135deg,var(--orange),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">DESIGN<br>SERVICES</h2>
+        <p style="color:#555;line-height:1.8;font-size:.97rem;margin-bottom:24px;">We don't just print — we design. Our in-house creatives bring your brand to life with professional visuals that make an impact.</p>
+        <div class="design-items">
+          <div class="design-item">
+            <span class="di-icon">🖌️</span>
+            <div><h4>Graphic Design</h4><p>Flyers, brochures, posters, social media visuals and more.</p></div>
+          </div>
+          <div class="design-item">
+            <span class="di-icon">🔤</span>
+            <div><h4>Logo Design</h4><p>Unique brand identity and custom logo concepts crafted for you.</p></div>
+          </div>
+          <div class="design-item">
+            <span class="di-icon">📣</span>
+            <div><h4>Marketing Materials</h4><p>Business cards, letterheads, roll-up banners and branded stationery.</p></div>
+          </div>
+          <div class="design-item">
+            <span class="di-icon">🎓</span>
+            <div><h4>Graduation &amp; Certificates</h4><p>Graduation programs, certificates, diplomas and academic stationery.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TARGET MARKET & COMPETITIVE ADVANTAGE -->
+<div class="market-section">
+  <div class="market-inner">
+    <div class="section-label" style="color:#4ade80;" class="reveal">Who We Serve</div>
+    <h2 class="reveal d1">WHO WE SERVE &amp; WHY WE WIN</h2>
+    <div class="market-grid">
+      <div class="market-panel reveal">
+        <h3>🎯 TARGET MARKET</h3>
+        <ul>
+          <li><span class="market-dot" style="background:var(--blue);"></span>Small &amp; Medium Businesses</li>
+          <li><span class="market-dot" style="background:var(--green);"></span>Schools &amp; Institutions</li>
+          <li><span class="market-dot" style="background:var(--red);"></span>Government Departments</li>
+          <li><span class="market-dot" style="background:var(--orange);"></span>Mines &amp; Industrial Clients</li>
+          <li><span class="market-dot" style="background:#a78bfa;"></span>Churches &amp; Community</li>
+          <li><span class="market-dot" style="background:#fbbf24;"></span>Event Organizers</li>
+        </ul>
+      </div>
+      <div class="market-panel reveal d2">
+        <h3>🏆 COMPETITIVE ADVANTAGE</h3>
+        <ul>
+          <li><span class="market-dot" style="background:var(--blue);"></span>Hyper-local, community trusted</li>
+          <li><span class="market-dot" style="background:var(--green);"></span>Walk-in friendly, fast turnaround</li>
+          <li><span class="market-dot" style="background:var(--red);"></span>100% black female owned</li>
+          <li><span class="market-dot" style="background:var(--orange);"></span>Youth empowerment built-in</li>
+          <li><span class="market-dot" style="background:#a78bfa;"></span>Affordable, no hidden costs</li>
+          <li><span class="market-dot" style="background:#fbbf24;"></span>Full-service under one roof</li>
+        </ul>
+        <p class="adv-note">Hyper-local, same-day service with community trust and real youth empowerment baked into every job we do.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMMUNITY BANNER -->
+<div class="community-banner">
+  <div class="community-inner">
+    <div class="cb-graphic reveal">👷🏾‍♀️</div>
+    <div class="reveal d2">
+      <h3>SERVICES THAT CREATE <em>JOBS</em> &amp; SKILLS</h3>
+      <p>Every banner printed, every shirt embroidered and every vehicle branded helps train and employ local youth in the Gamagara area. On Point Printers is not just about printing — it's about building futures.</p>
+      <div class="cb-chips">
+        <span class="cb-chip cc-b">👥 Job Creation</span>
+        <span class="cb-chip cc-g">🧭 Mentorship</span>
+        <span class="cb-chip cc-r">🛠️ Skills Development</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-hero" id="contact">
+  <div class="contact-inner">
+    <div class="section-label" style="color:#fb923c;">Ready to Order</div>
+    <h2>LET'S GET<br>PRINTING</h2>
+    <p>Reach out or walk in — we're right here in Olifantshoek and always ready to help.</p>
+    <div class="contact-cards">
+      <div class="cc"><div class="cc-top"><span class="cc-ico">📍</span><span class="cc-lbl">Address</span></div><p>1830 Protea Street, Makalani<br>Olifantshoek, Northern Cape</p></div>
+      <div class="cc"><div class="cc-top"><span class="cc-ico">📞</span><span class="cc-lbl">Phone</span></div><p>062 330 1075<br>084 746 4627</p></div>
+      <div class="cc"><div class="cc-top"><span class="cc-ico">✉️</span><span class="cc-lbl">Email</span></div><p>nconpoint.projects<br>@gmail.com</p></div>
+      <div class="cc"><div class="cc-top"><span class="cc-ico">📲</span><span class="cc-lbl">Social</span></div><p>@onpointprinters<br><span style="font-size:.78rem;color:rgba(255,255,255,.5);">Coming soon</span></p></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="onpoint-printers.html" class="footer-logo">ON POINT PRINTERS</a>
+      <p style="margin-top:6px;">1830 Protea St · Olifantshoek · Northern Cape</p>
+    </div>
+    <div class="footer-tags">
+      <span class="ftag">100% Black Female Owned</span>
+      <span class="ftag">Proudly South African</span>
+      <span class="ftag">Community Rooted</span>
+    </div>
+  </div>
+  <hr class="fdiv">
+  <div style="max-width:1300px;margin:0 auto;text-align:center;">
+    <p style="color:#444;font-size:.78rem;">© 2025 On Point Printers (Pty) Ltd · All rights reserved</p>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+  function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

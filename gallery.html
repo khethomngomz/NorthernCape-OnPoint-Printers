@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>On Point Printers · Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  :root {
+    --blue: #1d6fca;
+    --green: #16a34a;
+    --red: #dc2626;
+    --orange: #ea580c;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'DM Sans',sans-serif; background:#f9f7f4; color:#1a1a1a; overflow-x:hidden; }
+
+  body::before {
+    content:''; position:fixed; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events:none; z-index:9999; opacity:.4;
+  }
+
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background:#f0ede8; }
+  ::-webkit-scrollbar-thumb { background:linear-gradient(var(--blue),var(--orange)); border-radius:99px; }
+
+  /* ── NAV ── */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:16px 32px; display:flex; justify-content:space-between; align-items:center;
+    background:rgba(255,255,255,0.08); backdrop-filter:blur(24px) saturate(1.8);
+    border-bottom:1px solid rgba(255,255,255,0.2); transition:background .4s;
+  }
+  nav.scrolled { background:rgba(255,255,255,0.93); border-bottom-color:#e5e7eb; }
+  .nav-logo {
+    font-family:'Bebas Neue',sans-serif; font-size:clamp(1.4rem,3vw,1.8rem);
+    letter-spacing:.1em; text-decoration:none;
+    background:linear-gradient(90deg,var(--blue),var(--green),var(--orange));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .nav-links { display:flex; gap:24px; align-items:center; }
+  .nav-links a {
+    font-size:.85rem; font-weight:500; letter-spacing:.06em; text-transform:uppercase;
+    color:rgba(255,255,255,.85); text-decoration:none; transition:color .2s;
+  }
+  nav.scrolled .nav-links a { color:#444; }
+  .nav-links a:hover, .nav-links a.active { color:var(--orange) !important; }
+  .nav-cta {
+    background:linear-gradient(135deg,var(--orange),var(--red));
+    color:#fff !important; padding:8px 22px; border-radius:50px;
+    font-weight:600 !important; box-shadow:0 4px 20px rgba(234,88,12,.35);
+    transition:transform .2s,box-shadow .2s !important;
+  }
+  .nav-cta:hover { transform:translateY(-2px) !important; box-shadow:0 8px 28px rgba(234,88,12,.45) !important; }
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+  .hamburger span { width:26px; height:2px; background:#fff; border-radius:2px; transition:.3s; }
+  nav.scrolled .hamburger span { background:#333; }
+  @media(max-width:768px) {
+    .hamburger { display:flex; }
+    .nav-links {
+      display:none; flex-direction:column; gap:0;
+      position:absolute; top:100%; left:0; right:0;
+      background:rgba(255,255,255,.97); backdrop-filter:blur(20px);
+      padding:16px 0; border-bottom:2px solid var(--orange);
+    }
+    .nav-links.open { display:flex; }
+    .nav-links a { color:#222 !important; padding:12px 32px; font-size:.9rem; border-bottom:1px solid #f0ede8; }
+    .nav-cta { margin:12px 32px; text-align:center; }
+  }
+
+  /* ── GALLERY HERO ── */
+  .gallery-hero {
+    min-height:65vh; position:relative; overflow:hidden;
+    display:flex; align-items:flex-end;
+    background:
+      linear-gradient(135deg,rgba(220,38,38,.75) 0%,rgba(29,111,202,.65) 45%,rgba(22,163,74,.7) 100%),
+      url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80') center/cover no-repeat;
+  }
+  .gallery-hero::after {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:140px;
+    background:linear-gradient(to top,#f9f7f4,transparent);
+  }
+  .hero-content {
+    position:relative; z-index:2;
+    padding:clamp(100px,12vw,160px) clamp(20px,6vw,80px) 80px;
+    max-width:1300px; margin:0 auto; width:100%;
+  }
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,.18); backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.35); border-radius:50px;
+    padding:7px 18px; font-size:.78rem; font-weight:600;
+    letter-spacing:.12em; text-transform:uppercase; color:#fff;
+    margin-bottom:22px; animation:fadeUp .7s ease both;
+  }
+  .hero-badge span { width:8px; height:8px; border-radius:50%; background:#fbbf24; animation:pulse 2s infinite; }
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.4);}}
+  .hero-content h1 {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(3.8rem,10vw,8rem);
+    line-height:.92; letter-spacing:.03em; color:#fff;
+    animation:fadeUp .7s .15s ease both;
+  }
+  .hero-content h1 em { font-family:'Playfair Display',serif; font-style:italic; color:#fbbf24; }
+  .hero-content .hero-sub {
+    font-size:clamp(.95rem,1.8vw,1.2rem); font-weight:300; color:rgba(255,255,255,.88);
+    max-width:500px; line-height:1.65; margin-top:18px;
+    animation:fadeUp .7s .3s ease both;
+  }
+  .breadcrumb {
+    position:absolute; top:88px; left:clamp(20px,6vw,80px); z-index:3;
+    display:flex; align-items:center; gap:8px;
+    font-size:.72rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+    color:rgba(255,255,255,.6); animation:fadeUp .6s ease both;
+  }
+  .breadcrumb a { color:rgba(255,255,255,.6); text-decoration:none; transition:color .2s; }
+  .breadcrumb a:hover { color:#fbbf24; }
+  .breadcrumb .bc-sep { color:rgba(255,255,255,.4); }
+  .breadcrumb .bc-cur { color:#fbbf24; }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap { overflow:hidden; background:linear-gradient(90deg,var(--blue),var(--green),var(--red),var(--orange)); padding:14px 0; }
+  .marquee { display:flex; gap:60px; width:max-content; animation:marquee 30s linear infinite; }
+  .marquee:hover { animation-play-state:paused; }
+  .marquee-item { font-family:'Bebas Neue'; font-size:1.1rem; letter-spacing:.2em; color:rgba(255,255,255,.85); white-space:nowrap; }
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:.72rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--orange); margin-bottom:16px;
+  }
+  .section-label::before { content:''; width:28px; height:2px; background:linear-gradient(90deg,var(--orange),var(--red)); border-radius:2px; }
+
+  /* ── GALLERY SECTION ── */
+  .gallery-section { padding:clamp(50px,7vw,90px) clamp(16px,5vw,80px); max-width:1300px; margin:0 auto; }
+
+  /* ── FILTER BAR ── */
+  .filter-bar { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:56px; }
+  .filter-btn {
+    padding:10px 22px; border-radius:50px; font-size:.82rem; font-weight:600;
+    background:rgba(255,255,255,.75); backdrop-filter:blur(10px);
+    border:1.5px solid rgba(255,255,255,.9); cursor:pointer;
+    transition:all .25s; box-shadow:0 2px 10px rgba(0,0,0,.04);
+    letter-spacing:.04em;
+  }
+  .filter-btn:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,.1); border-color:var(--orange); }
+  .filter-btn.active {
+    background:linear-gradient(135deg,var(--blue),var(--green));
+    color:#fff; border-color:transparent;
+    box-shadow:0 6px 24px rgba(29,111,202,.35);
+    transform:translateY(-2px);
+  }
+
+  /* ═══════════════════════════════════════════
+     CREATIVE GALLERY CARDS
+     Each card style rotates through: Peel, Tilt, Slice, Reveal, Glitch, Flip, Ink
+  ═══════════════════════════════════════════ */
+
+  #galleryGrid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  @media(max-width:900px){ #galleryGrid { grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:540px){ #galleryGrid { grid-template-columns:1fr; } }
+
+  /* ── BASE CARD ── */
+  .g-card {
+    position:relative; border-radius:22px; overflow:hidden;
+    aspect-ratio:4/3; cursor:pointer;
+    box-shadow:0 8px 32px rgba(0,0,0,.12);
+  }
+  .g-card img {
+    width:100%; height:100%; object-fit:cover; display:block;
+    transition:transform .6s cubic-bezier(.25,.46,.45,.94);
+  }
+  .g-card-info {
+    position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end;
+    padding:22px 20px;
+    background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 50%,transparent 100%);
+    opacity:0; transition:opacity .4s;
+  }
+  .g-card:hover .g-card-info { opacity:1; }
+  .g-card-cat {
+    font-size:.68rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    padding:4px 12px; border-radius:50px; display:inline-flex; align-items:center; gap:5px;
+    width:fit-content; margin-bottom:8px;
+    background:rgba(255,255,255,.2); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.3);
+    color:#fff;
+  }
+  .g-card-title { font-family:'Bebas Neue'; font-size:1.4rem; color:#fff; letter-spacing:.04em; line-height:1.1; }
+  .g-card-desc { font-size:.76rem; color:rgba(255,255,255,.75); margin-top:5px; line-height:1.5; }
+  .g-card-expand {
+    position:absolute; top:14px; right:14px;
+    width:36px; height:36px; border-radius:50%;
+    background:rgba(255,255,255,.18); backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.35); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:.9rem;
+    opacity:0; transform:scale(.6); transition:opacity .3s,transform .3s;
+  }
+  .g-card:hover .g-card-expand { opacity:1; transform:scale(1); }
+
+  /* ══ STYLE 1: DIAGONAL SLICE ══
+     A diagonal wipe across the image revealing a coloured overlay */
+  .g-style-slice::before {
+    content:''; position:absolute; inset:0; z-index:2;
+    background:linear-gradient(135deg,rgba(29,111,202,.88) 0%,transparent 50%);
+    clip-path:polygon(0 0,45% 0,0 55%);
+    transition:clip-path .5s cubic-bezier(.77,0,.175,1);
+  }
+  .g-style-slice:hover::before {
+    clip-path:polygon(0 0,110% 0,0 110%);
+  }
+  .g-style-slice:hover img { transform:scale(1.06) translateX(4px); }
+
+  /* ══ STYLE 2: CORNER PEEL ══
+     Bottom-right corner peels up like paper */
+  .g-style-peel::after {
+    content:''; position:absolute; bottom:0; right:0; z-index:3;
+    width:50px; height:50px;
+    background:conic-gradient(from 180deg at 100% 100%, #f9f7f4 0deg,#f9f7f4 90deg,transparent 90deg);
+    transition:width .4s,height .4s;
+    filter:drop-shadow(-3px -3px 6px rgba(0,0,0,.2));
+  }
+  .g-style-peel:hover::after { width:90px; height:90px; }
+  .g-style-peel:hover img { transform:scale(1.04) rotate(-1deg); }
+  .g-style-peel { box-shadow:0 8px 32px rgba(0,0,0,.14); }
+
+  /* ══ STYLE 3: MAGNETIC TILT ══
+     3D perspective tilt on hover (JS-driven) */
+  .g-style-tilt {
+    transform-style:preserve-3d; perspective:800px;
+    transition:box-shadow .4s;
+  }
+  .g-style-tilt:hover { box-shadow:0 30px 60px rgba(0,0,0,.28); }
+  .g-style-tilt .tilt-shine {
+    position:absolute; inset:0; z-index:4; border-radius:22px;
+    background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.15),transparent 60%);
+    opacity:0; transition:opacity .3s; pointer-events:none;
+  }
+  .g-style-tilt:hover .tilt-shine { opacity:1; }
+  .g-style-tilt:hover img { transform:scale(1.05); }
+
+  /* ══ STYLE 4: INK BLEED ══
+     Colour bleeds in from a corner like ink on paper */
+  .g-style-ink::before {
+    content:''; position:absolute; inset:0; z-index:2;
+    background:radial-gradient(circle at 0% 100%,rgba(234,88,12,.75) 0%,transparent 0%);
+    transition:background .6s ease;
+    mix-blend-mode:multiply;
+  }
+  .g-style-ink:hover::before {
+    background:radial-gradient(circle at 0% 100%,rgba(234,88,12,.55) 0%,rgba(234,88,12,.3) 60%,transparent 100%);
+  }
+  .g-style-ink:hover img { transform:scale(1.07) rotate(.5deg); filter:saturate(1.2); }
+
+  /* ══ STYLE 5: FLIP CARD ══
+     Card flips to show details on the back */
+  .g-style-flip {
+    perspective:1000px; background:none; overflow:visible;
+    border-radius:22px;
+  }
+  .flip-inner {
+    position:relative; width:100%; height:100%;
+    transform-style:preserve-3d;
+    transition:transform .65s cubic-bezier(.4,0,.2,1);
+    border-radius:22px;
+  }
+  .g-style-flip:hover .flip-inner { transform:rotateY(180deg); }
+  .flip-front, .flip-back {
+    position:absolute; inset:0; border-radius:22px;
+    backface-visibility:hidden; overflow:hidden;
+  }
+  .flip-front img { width:100%; height:100%; object-fit:cover; display:block; }
+  .flip-back {
+    transform:rotateY(180deg);
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    padding:28px 24px; text-align:center;
+  }
+  .flip-back .fb-icon { font-size:3rem; margin-bottom:14px; }
+  .flip-back h3 { font-family:'Bebas Neue'; font-size:1.5rem; letter-spacing:.05em; color:#fff; margin-bottom:10px; }
+  .flip-back p { font-size:.82rem; color:rgba(255,255,255,.82); line-height:1.6; }
+  .flip-back .fb-cat {
+    margin-top:14px; background:rgba(255,255,255,.2); backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.3); border-radius:50px;
+    padding:5px 14px; font-size:.68rem; font-weight:700; letter-spacing:.1em;
+    text-transform:uppercase; color:#fff;
+  }
+  /* flip card doesn't use base g-card-info overlay */
+  .g-style-flip .g-card-info { display:none; }
+  .g-style-flip .g-card-expand { display:none; }
+
+  /* ══ STYLE 6: SCANLINE ══
+     TV scanline / glitch effect on hover */
+  .g-style-scan::before {
+    content:''; position:absolute; inset:0; z-index:3; pointer-events:none;
+    background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.06) 3px,rgba(0,0,0,.06) 4px);
+    opacity:0; transition:opacity .3s;
+  }
+  .g-style-scan:hover::before { opacity:1; }
+  .g-style-scan::after {
+    content:''; position:absolute; left:0; right:0; height:3px; z-index:4;
+    background:rgba(255,255,255,.6); top:-4px; opacity:0;
+    transition:opacity .3s;
+    box-shadow:0 0 8px rgba(255,255,255,.6);
+  }
+  .g-style-scan:hover::after {
+    opacity:1;
+    animation:scanMove 1.5s linear infinite;
+  }
+  @keyframes scanMove { from{top:-4px;} to{top:calc(100% + 4px);} }
+  .g-style-scan:hover img { transform:scale(1.04); filter:contrast(1.1) saturate(1.15); }
+
+  /* ══ STYLE 7: FRAME ZOOM ══
+     Border grows like a frame, image zooms into a letterbox */
+  .g-style-frame {
+    outline:0px solid rgba(255,255,255,0);
+    outline-offset:0px;
+    transition:outline .4s,outline-offset .4s,box-shadow .4s;
+  }
+  .g-style-frame:hover {
+    outline:4px solid #fbbf24;
+    outline-offset:6px;
+    box-shadow:0 0 0 10px rgba(251,191,36,.12), 0 20px 50px rgba(0,0,0,.2);
+  }
+  .g-style-frame:hover img { transform:scale(1.1); filter:brightness(1.06); }
+
+  /* ── FEATURED TALL CARD ── */
+  .g-card-tall { aspect-ratio:3/4; }
+
+  /* ── MASONRY LAYOUT tweak ── */
+  .gallery-masonry { columns:3; column-gap:28px; }
+  @media(max-width:900px){ .gallery-masonry { columns:2; } }
+  @media(max-width:540px){ .gallery-masonry { columns:1; } }
+  .gallery-masonry .g-card { break-inside:avoid; margin-bottom:28px; display:block; aspect-ratio:auto; height:auto; }
+  .gallery-masonry .g-card img { height:auto; min-height:180px; max-height:380px; }
+
+  /* ── LIGHTBOX ── */
+  #lightbox {
+    position:fixed; inset:0; z-index:200;
+    background:rgba(0,0,0,.92); backdrop-filter:blur(20px);
+    display:none; align-items:center; justify-content:center;
+    padding:20px;
+  }
+  #lightbox.open { display:flex; }
+  .lb-inner {
+    position:relative; max-width:900px; width:100%; max-height:90vh;
+    display:flex; flex-direction:column;
+    animation:lbIn .35s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes lbIn { from{opacity:0;transform:scale(.88) translateY(20px);} to{opacity:1;transform:none;} }
+  .lb-img-wrap {
+    border-radius:20px 20px 0 0; overflow:hidden; position:relative;
+    background:#111;
+  }
+  .lb-img-wrap img { width:100%; max-height:65vh; object-fit:contain; display:block; }
+  .lb-img-wrap::before {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(135deg,rgba(29,111,202,.2) 0%,transparent 50%,rgba(234,88,12,.15) 100%);
+    pointer-events:none;
+  }
+  .lb-footer {
+    background:rgba(20,20,20,.95); border-radius:0 0 20px 20px;
+    padding:20px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px;
+    border-top:1px solid rgba(255,255,255,.08); flex-wrap:wrap;
+  }
+  .lb-footer h3 { font-family:'Bebas Neue'; font-size:1.4rem; color:#fff; letter-spacing:.05em; }
+  .lb-footer p { font-size:.82rem; color:rgba(255,255,255,.6); margin-top:3px; }
+  .lb-close {
+    position:fixed; top:24px; right:24px;
+    width:44px; height:44px; border-radius:50%;
+    background:rgba(255,255,255,.15); backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.25); color:#fff;
+    font-size:1.2rem; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:background .2s,transform .2s;
+  }
+  .lb-close:hover { background:rgba(220,38,38,.7); transform:rotate(90deg); }
+  .lb-nav {
+    display:flex; gap:10px;
+  }
+  .lb-nav-btn {
+    width:40px; height:40px; border-radius:50%;
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2);
+    color:#fff; font-size:1rem; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:background .2s,transform .2s;
+  }
+  .lb-nav-btn:hover { background:rgba(255,255,255,.25); transform:scale(1.1); }
+  .lb-counter { font-size:.75rem; color:rgba(255,255,255,.5); letter-spacing:.1em; text-transform:uppercase; }
+  .lb-cat {
+    padding:4px 14px; border-radius:50px; font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); color:rgba(255,255,255,.8);
+  }
+  /* swipe/drag indicator */
+  .lb-swipe-hint { font-size:.7rem; color:rgba(255,255,255,.3); letter-spacing:.1em; text-transform:uppercase; }
+
+  /* ── COMMUNITY SECTION ── */
+  .community-section {
+    background:linear-gradient(160deg,#0f172a 0%,#14532d 55%,#1c0a00 100%);
+    padding:clamp(60px,8vw,100px) clamp(16px,5vw,80px);
+    position:relative; overflow:hidden;
+  }
+  .community-section::before {
+    content:''; position:absolute; width:500px; height:500px; border-radius:50%;
+    background:radial-gradient(circle,rgba(22,163,74,.2) 0%,transparent 70%);
+    bottom:-150px; right:-150px; pointer-events:none;
+  }
+  .community-inner { max-width:1300px; margin:0 auto; position:relative; z-index:1; }
+  .community-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; }
+  @media(max-width:768px){ .community-grid { grid-template-columns:1fr; } }
+  .community-grid h2 { font-family:'Bebas Neue'; font-size:clamp(2.5rem,5vw,4.5rem); color:#fff; line-height:1.02; }
+  .community-grid h2 em { font-family:'Playfair Display'; font-style:italic; color:#4ade80; }
+  .community-grid p { color:rgba(255,255,255,.7); line-height:1.75; font-size:.97rem; margin-top:16px; }
+  .com-chips { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+  .com-chip { padding:8px 18px; border-radius:50px; font-size:.8rem; font-weight:600; border:1px solid; transition:transform .2s; }
+  .com-chip:hover { transform:translateY(-2px); }
+  .cc-b { background:rgba(29,111,202,.3); border-color:rgba(147,197,253,.3); color:#bfdbfe; }
+  .cc-g { background:rgba(22,163,74,.3); border-color:rgba(134,239,172,.3); color:#bbf7d0; }
+  .cc-o { background:rgba(234,88,12,.3); border-color:rgba(253,186,116,.3); color:#fed7aa; }
+  .clients-grid-wrap { display:flex; flex-direction:column; gap:12px; }
+  .client-row {
+    display:flex; align-items:center; gap:16px;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); border-radius:14px;
+    padding:16px 20px; transition:background .25s,border-color .25s,transform .2s;
+  }
+  .client-row:hover { background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.25); transform:translateX(6px); }
+  .client-row .cr-icon { font-size:1.5rem; flex-shrink:0; }
+  .client-row h4 { color:#fff; font-weight:700; font-size:.95rem; }
+  .client-row p { color:rgba(255,255,255,.55); font-size:.78rem; margin-top:2px; }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    position:relative; overflow:hidden; min-height:400px; display:flex; align-items:center;
+    background:
+      linear-gradient(to right,rgba(29,111,202,.92) 0%,rgba(220,38,38,.6) 50%,rgba(234,88,12,.75) 100%),
+      url('https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=1600&q=80') center/cover no-repeat;
+    padding:clamp(60px,8vw,100px) clamp(16px,5vw,80px);
+  }
+  .cta-inner { max-width:1300px; margin:0 auto; width:100%; text-align:center; }
+  .cta-inner h2 { font-family:'Bebas Neue'; font-size:clamp(2.5rem,6vw,5rem); color:#fff; line-height:1; margin-bottom:14px; }
+  .cta-inner p { color:rgba(255,255,255,.82); font-size:1.05rem; margin-bottom:36px; }
+  .cta-btns { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; }
+  .cta-btn-primary {
+    background:linear-gradient(135deg,#fff,#f0f9ff); color:var(--blue);
+    padding:15px 36px; border-radius:50px; font-weight:700; font-size:1rem;
+    text-decoration:none; box-shadow:0 8px 28px rgba(0,0,0,.2);
+    transition:transform .2s,box-shadow .2s;
+  }
+  .cta-btn-primary:hover { transform:translateY(-3px); box-shadow:0 14px 40px rgba(0,0,0,.28); }
+  .cta-btn-ghost {
+    background:rgba(255,255,255,.15); backdrop-filter:blur(10px);
+    border:1.5px solid rgba(255,255,255,.4); color:#fff;
+    padding:15px 36px; border-radius:50px; font-weight:600; font-size:1rem;
+    text-decoration:none; transition:background .2s,transform .2s;
+  }
+  .cta-btn-ghost:hover { background:rgba(255,255,255,.28); transform:translateY(-3px); }
+
+  /* ── FOOTER ── */
+  footer { background:#0a0a0a; padding:40px clamp(16px,5vw,80px) 28px; }
+  .footer-inner { max-width:1300px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:20px; }
+  .footer-logo { font-family:'Bebas Neue'; font-size:1.8rem; letter-spacing:.1em; background:linear-gradient(90deg,var(--blue),var(--green),var(--orange)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-decoration:none; }
+  .footer-inner p { color:#555; font-size:.82rem; }
+  .footer-tags { display:flex; gap:8px; flex-wrap:wrap; }
+  .ftag { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:50px; padding:5px 14px; font-size:.72rem; color:#666; }
+  .fdiv { border:none; border-top:1px solid #1a1a1a; margin:20px 0; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+  .reveal { opacity:0; transform:translateY(32px); transition:opacity .65s ease,transform .65s ease; }
+  .reveal.in-view { opacity:1; transform:none; }
+  .d1{transition-delay:.1s;} .d2{transition-delay:.2s;} .d3{transition-delay:.3s;} .d4{transition-delay:.4s;}
+
+  /* count badge */
+  .count-badge {
+    display:inline-flex; align-items:center; justify-content:center;
+    width:22px; height:22px; border-radius:50%; font-size:.65rem; font-weight:700;
+    background:var(--orange); color:#fff; margin-left:6px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="onpoint-printers.html" class="nav-logo">ON POINT PRINTERS</a>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="onpoint-printers.html">Home</a>
+    <a href="onpoint-about.html">About</a>
+    <a href="onpoint-services.html">Services</a>
+    <a href="#" class="active">Gallery</a>
+    <a href="onpoint-contact.html" class="nav-cta">Get a Quote</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="gallery-hero">
+  <div class="breadcrumb">
+    <a href="onpoint-printers.html">Home</a>
+    <span class="bc-sep">›</span>
+    <span class="bc-cur">Gallery</span>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><span></span>Printing · Branding · Community Impact</div>
+    <h1>OUR <em>Work</em></h1>
+    <p class="hero-sub">A showcase of excellence from the Northern Cape. Every piece reflects quality, creativity and our deep commitment to community.</p>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span class="marquee-item">T-SHIRT PRINTING</span><span class="marquee-item">·</span>
+    <span class="marquee-item">VEHICLE BRANDING</span><span class="marquee-item">·</span>
+    <span class="marquee-item">BANNERS & FLAGS</span><span class="marquee-item">·</span>
+    <span class="marquee-item">MUG PRINTING</span><span class="marquee-item">·</span>
+    <span class="marquee-item">GRAPHIC DESIGN</span><span class="marquee-item">·</span>
+    <span class="marquee-item">EMBROIDERY</span><span class="marquee-item">·</span>
+    <span class="marquee-item">FUNERAL PROGRAMS</span><span class="marquee-item">·</span>
+    <span class="marquee-item">LOGO DESIGN</span><span class="marquee-item">·</span>
+    <span class="marquee-item">T-SHIRT PRINTING</span><span class="marquee-item">·</span>
+    <span class="marquee-item">VEHICLE BRANDING</span><span class="marquee-item">·</span>
+    <span class="marquee-item">BANNERS & FLAGS</span><span class="marquee-item">·</span>
+    <span class="marquee-item">MUG PRINTING</span><span class="marquee-item">·</span>
+    <span class="marquee-item">GRAPHIC DESIGN</span><span class="marquee-item">·</span>
+    <span class="marquee-item">EMBROIDERY</span><span class="marquee-item">·</span>
+    <span class="marquee-item">FUNERAL PROGRAMS</span><span class="marquee-item">·</span>
+    <span class="marquee-item">LOGO DESIGN</span>
+  </div>
+</div>
+
+<!-- GALLERY SECTION -->
+<div class="gallery-section">
+  <div class="section-label reveal">Our Portfolio</div>
+  <h2 class="reveal" style="font-family:'Bebas Neue';font-size:clamp(2.8rem,5.5vw,5rem);line-height:.95;margin-bottom:12px;background:linear-gradient(135deg,var(--blue),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">SHOWCASING<br>EXCELLENCE</h2>
+  <p class="reveal" style="color:#666;line-height:1.7;font-size:.97rem;max-width:580px;margin-bottom:48px;">From vehicle wraps to branded apparel, large-format banners and creative design work — hover to explore each piece.</p>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar reveal" id="filterBar">
+    <button class="filter-btn active" data-filter="all">✨ All Projects <span class="count-badge" id="cnt-all">15</span></button>
+    <button class="filter-btn" data-filter="vehicle">🚛 Vehicle Branding <span class="count-badge" id="cnt-vehicle">4</span></button>
+    <button class="filter-btn" data-filter="promo">👕 Promo &amp; Apparel <span class="count-badge" id="cnt-promo">4</span></button>
+    <button class="filter-btn" data-filter="large">🚩 Banners &amp; Large Format <span class="count-badge" id="cnt-large">3</span></button>
+    <button class="filter-btn" data-filter="design">🎨 Design &amp; Print <span class="count-badge" id="cnt-design">4</span></button>
+  </div>
+
+  <!-- GALLERY GRID -->
+  <div id="galleryGrid"></div>
+</div>
+
+<!-- COMMUNITY SECTION -->
+<div class="community-section">
+  <div class="community-inner">
+    <div class="community-grid">
+      <div class="reveal">
+        <div class="section-label" style="color:#4ade80;">Social Impact</div>
+        <h2>MORE THAN PRINTS —<br><em>Building Futures</em></h2>
+        <p>Every project you see in this gallery supports youth employment, skills development and mentorship right here in Gamagara. We're proud to create opportunities while delivering top-quality branding.</p>
+        <div class="com-chips">
+          <span class="com-chip cc-b">📋 Job Creation</span>
+          <span class="com-chip cc-g">🎓 Design Training</span>
+          <span class="com-chip cc-o">🏆 Local Economy</span>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <div class="clients-grid-wrap">
+          <div class="client-row"><span class="cr-icon">⛏️</span><div><h4>Afrimat Iron Ore</h4><p>Fleet branding & vehicle wraps</p></div></div>
+          <div class="client-row"><span class="cr-icon">☀️</span><div><h4>Solar Kathu</h4><p>Staff gifts & promotional items</p></div></div>
+          <div class="client-row"><span class="cr-icon">🏔️</span><div><h4>Beeshoek Mine</h4><p>Magnetic stickers & decals</p></div></div>
+          <div class="client-row"><span class="cr-icon">🏢</span><div><h4>Reisa</h4><p>Event banners & large format</p></div></div>
+          <div class="client-row"><span class="cr-icon">🏫</span><div><h4>Local Schools &amp; Churches</h4><p>Programs, certificates & stationery</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-inner">
+    <div class="section-label" style="color:#fb923c;display:inline-flex;margin-bottom:20px;">Ready to Create</div>
+    <h2>BRING YOUR BRAND<br>TO LIFE</h2>
+    <p>Request a quote or visit our studio — we handle everything from design to finished product.</p>
+    <div class="cta-btns">
+      <a href="tel:0623301075" class="cta-btn-primary">📞 062 330 1075</a>
+      <a href="onpoint-contact.html" class="cta-btn-ghost">✉️ Send a Message</a>
+    </div>
+    <p style="font-size:.8rem;color:rgba(255,255,255,.5);margin-top:24px;">📍 1830 Protea Street, Makalani, Olifantshoek · Mon–Fri 8am–5pm</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="onpoint-printers.html" class="footer-logo">ON POINT PRINTERS</a>
+      <p style="margin-top:6px;">1830 Protea St · Olifantshoek · Northern Cape</p>
+    </div>
+    <div class="footer-tags">
+      <span class="ftag">100% Black Female Owned</span>
+      <span class="ftag">Proudly South African</span>
+      <span class="ftag">Community Rooted</span>
+    </div>
+  </div>
+  <hr class="fdiv">
+  <div style="max-width:1300px;margin:0 auto;text-align:center;">
+    <p style="color:#444;font-size:.78rem;">© 2025 On Point Printers (Pty) Ltd · All rights reserved</p>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button class="lb-close" id="lbClose">✕</button>
+  <div class="lb-inner">
+    <div class="lb-img-wrap">
+      <img id="lbImg" src="" alt="">
+    </div>
+    <div class="lb-footer">
+      <div>
+        <h3 id="lbTitle"></h3>
+        <p id="lbDesc"></p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex-shrink:0;">
+        <span id="lbCat" class="lb-cat"></span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="lb-counter" id="lbCounter"></span>
+          <div class="lb-nav">
+            <button class="lb-nav-btn" id="lbPrev">←</button>
+            <button class="lb-nav-btn" id="lbNext">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════
+   GALLERY DATA
+═══════════════════════════ */
+const galleryItems = [
+  { id:1,  title:"Afrimat Fleet Branding",          category:"vehicle", style:"tilt",  img:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=80", desc:"Full vehicle branding for Afrimat Iron Ore — durable wrap with bold logo visibility.", back:"Fleet branding that turns every road trip into a moving advertisement." },
+  { id:2,  title:"Mining Truck Decals",              category:"vehicle", style:"slice", img:"https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=80", desc:"High-impact magnetic stickers & decals for Beeshoek Mine fleet.", back:"Heavy-duty vehicle graphics built for the mining industry." },
+  { id:3,  title:"Corporate Car Logos",              category:"vehicle", style:"frame", img:"https://images.unsplash.com/photo-1547036967-23d11aacaee0?w=800&q=80", desc:"Professional door logos & branding for local business fleets.", back:"Clean, professional fleet branding for corporate clients." },
+  { id:4,  title:"Magnetic Sticker Set",             category:"vehicle", style:"peel",  img:"https://images.unsplash.com/photo-1555685812-4b8f59697ef4?w=800&q=80", desc:"Removable magnetic signs for temporary or permanent vehicle use.", back:"Flexible branding — on when you need it, off when you don't." },
+  { id:5,  title:"Custom Event T-Shirts",            category:"promo",   style:"flip",  flipBg:"linear-gradient(135deg,#1d6fca,#16a34a)", img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80", desc:"Vibrant screen-printed tees for community sports day events.", back:"Screen printing that survives every wash and every match." },
+  { id:6,  title:"Branded Mugs & Gifts",             category:"promo",   style:"scan",  img:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=800&q=80", desc:"Promotional mugs and key holders for Solar Kathu staff gifts.", back:"Thoughtful branded gifts your team will actually use." },
+  { id:7,  title:"Funeral Programs",                 category:"promo",   style:"tilt",  img:"https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&q=80", desc:"Dignified, full-colour memorial programs with personalized design.", back:"Handled with care, designed with respect." },
+  { id:8,  title:"Embroidery Digitizing",            category:"promo",   style:"ink",   img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80", desc:"Custom embroidered logos for corporate uniforms and caps.", back:"Precision embroidery that elevates your brand on every garment." },
+  { id:9,  title:"Outdoor Event Banners",            category:"large",   style:"slice", img:"https://images.unsplash.com/photo-1562424889-0a580516ad99?w=800&q=80", desc:"Weather-resistant banners for mining expos and community events.", back:"Big, bold and built to withstand the Northern Cape elements." },
+  { id:10, title:"Feather Flags & Street Poles",     category:"large",   style:"peel",  img:"https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=80", desc:"Eye-catching feather flags for school open days and promotions.", back:"Flags that wave your brand high — even on windless days." },
+  { id:11, title:"Large Format Mesh Banners",        category:"large",   style:"frame", img:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80", desc:"Large mesh banners for construction sites & industrial clients.", back:"Mesh construction that handles wind without tearing." },
+  { id:12, title:"Logo Design Portfolio",            category:"design",  style:"flip",  flipBg:"linear-gradient(135deg,#ea580c,#dc2626)", img:"https://images.unsplash.com/photo-1626785774625-0b1c2c4eab67?w=800&q=80", desc:"Modern logo identity for startups and local businesses.", back:"Every brand starts with a great logo — we make it unforgettable." },
+  { id:13, title:"Marketing Flyers & Brochures",     category:"design",  style:"scan",  img:"https://images.unsplash.com/photo-1586717799252-bd134ad00e26?w=800&q=80", desc:"Flyers, business cards, and brochure printing for SMEs.", back:"Print marketing that gets noticed and gets results." },
+  { id:14, title:"Graduation Certificates",          category:"design",  style:"ink",   img:"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&q=80", desc:"Graduation programs, certificates and academic stationery.", back:"Celebrating achievement with quality that matches the moment." },
+  { id:15, title:"Bluetooth Photo Printing",         category:"design",  style:"tilt",  img:"https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=800&q=80", desc:"Instant photo prints from mobile — perfect for events & memories.", back:"Your memories, printed in seconds straight from your phone." },
+];
+
+/* category label map */
+const catLabel = { vehicle:'🚛 Vehicle', promo:'👕 Promo', large:'🚩 Large Format', design:'🎨 Design' };
+const catColors = { vehicle:'rgba(29,111,202,.7)', promo:'rgba(22,163,74,.7)', large:'rgba(220,38,38,.7)', design:'rgba(234,88,12,.7)' };
+
+/* ═══════════════════════════
+   RENDER GALLERY
+═══════════════════════════ */
+let currentItems = [...galleryItems];
+let currentLbIdx = 0;
+
+function renderGallery(filter) {
+  currentItems = filter === 'all' ? [...galleryItems] : galleryItems.filter(i => i.category === filter);
+  const grid = document.getElementById('galleryGrid');
+
+  if (!currentItems.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 20px;background:rgba(255,255,255,.5);border-radius:24px;">
+      <span style="font-size:3rem;">🖨️</span>
+      <p style="color:#888;margin-top:10px;">No projects in this category yet — we're always creating! <a href="onpoint-contact.html" style="color:var(--orange);">Contact us</a> for custom work.</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = currentItems.map((item, idx) => buildCard(item, idx)).join('');
+
+  /* attach tilt JS to tilt cards */
+  grid.querySelectorAll('.g-style-tilt').forEach(card => attachTilt(card));
+
+  /* attach click for lightbox */
+  grid.querySelectorAll('.g-card[data-idx]').forEach(card => {
+    card.addEventListener('click', () => openLb(parseInt(card.dataset.idx)));
+  });
+}
+
+function buildCard(item, idx) {
+  const cat = catLabel[item.category] || item.category;
+
+  if (item.style === 'flip') {
+    return `
+    <div class="g-card g-style-flip" data-idx="${idx}" style="cursor:pointer;">
+      <div class="flip-inner">
+        <div class="flip-front"><img src="${item.img}" alt="${item.title}" loading="lazy"></div>
+        <div class="flip-back" style="background:${item.flipBg||'linear-gradient(135deg,#1a1a2e,#16213e)'};">
+          <div class="fb-icon">🖨️</div>
+          <h3>${item.title}</h3>
+          <p>${item.back || item.desc}</p>
+          <span class="fb-cat">${cat}</span>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  return `
+  <div class="g-card g-style-${item.style}" data-idx="${idx}">
+    ${item.style === 'tilt' ? '<div class="tilt-shine"></div>' : ''}
+    <img src="${item.img}" alt="${item.title}" loading="lazy">
+    <div class="g-card-info">
+      <span class="g-card-cat">${cat}</span>
+      <div class="g-card-title">${item.title}</div>
+      <div class="g-card-desc">${item.desc}</div>
+    </div>
+    <div class="g-card-expand">⤢</div>
+  </div>`;
+}
+
+/* ═══════════════════════════
+   TILT EFFECT
+═══════════════════════════ */
+function attachTilt(card) {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width  - .5;
+    const y = (e.clientY - r.top)  / r.height - .5;
+    card.style.transform = `rotateY(${x*18}deg) rotateX(${-y*14}deg) scale(1.04)`;
+    const shine = card.querySelector('.tilt-shine');
+    if (shine) shine.style.background = `radial-gradient(circle at ${(x+.5)*100}% ${(y+.5)*100}%,rgba(255,255,255,.22),transparent 60%)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.transition = 'transform .5s ease';
+    setTimeout(() => card.style.transition = '', 500);
+  });
+}
+
+/* ═══════════════════════════
+   LIGHTBOX
+═══════════════════════════ */
+function openLb(idx) {
+  currentLbIdx = idx;
+  showLb();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function showLb() {
+  const item = currentItems[currentLbIdx];
+  const img = document.getElementById('lbImg');
+  img.style.opacity = 0;
+  img.src = item.img;
+  img.onload = () => { img.style.transition = 'opacity .3s'; img.style.opacity = 1; };
+  document.getElementById('lbTitle').textContent = item.title;
+  document.getElementById('lbDesc').textContent = item.desc;
+  document.getElementById('lbCat').textContent = catLabel[item.category] || item.category;
+  document.getElementById('lbCounter').textContent = `${currentLbIdx + 1} / ${currentItems.length}`;
+}
+
+function closeLb() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('lbClose').addEventListener('click', closeLb);
+document.getElementById('lightbox').addEventListener('click', e => { if (e.target === document.getElementById('lightbox')) closeLb(); });
+document.getElementById('lbPrev').addEventListener('click', e => { e.stopPropagation(); currentLbIdx = (currentLbIdx - 1 + currentItems.length) % currentItems.length; showLb(); });
+document.getElementById('lbNext').addEventListener('click', e => { e.stopPropagation(); currentLbIdx = (currentLbIdx + 1) % currentItems.length; showLb(); });
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'ArrowLeft') { currentLbIdx = (currentLbIdx - 1 + currentItems.length) % currentItems.length; showLb(); }
+  if (e.key === 'ArrowRight') { currentLbIdx = (currentLbIdx + 1) % currentItems.length; showLb(); }
+});
+
+/* ═══════════════════════════
+   FILTERS
+═══════════════════════════ */
+document.getElementById('filterBar').addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGallery(btn.dataset.filter);
+});
+
+/* ═══════════════════════════
+   NAV
+═══════════════════════════ */
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+
+/* ═══════════════════════════
+   REVEAL ON SCROLL
+═══════════════════════════ */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } });
+}, { threshold:.1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* INIT */
+renderGallery('all');
+</script>
+</body>
+</html>

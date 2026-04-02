@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>On Point Printers · About Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  :root {
+    --blue: #1d6fca;
+    --green: #16a34a;
+    --red: #dc2626;
+    --orange: #ea580c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: #f9f7f4; color: #1a1a1a; overflow-x: hidden; }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: .4;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #f0ede8; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(var(--blue), var(--orange)); border-radius: 99px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 16px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(24px) saturate(1.8);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    transition: background .4s;
+  }
+  nav.scrolled { background: rgba(255,255,255,0.92); border-bottom-color: #e5e7eb; }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.4rem,3vw,1.8rem);
+    letter-spacing: 0.1em; text-decoration: none;
+    background: linear-gradient(90deg, var(--blue), var(--green), var(--orange));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .nav-links { display: flex; gap: 24px; align-items: center; }
+  .nav-links a {
+    font-size: .85rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+    color: rgba(255,255,255,.85); text-decoration: none; transition: color .2s;
+  }
+  nav.scrolled .nav-links a { color: #444; }
+  .nav-links a:hover,
+  .nav-links a.active { color: var(--orange) !important; }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--orange), var(--red));
+    color: #fff !important; padding: 8px 22px; border-radius: 50px;
+    font-weight: 600 !important; box-shadow: 0 4px 20px rgba(234,88,12,.35);
+    transition: transform .2s, box-shadow .2s !important;
+  }
+  .nav-cta:hover { transform: translateY(-2px) !important; box-shadow: 0 8px 28px rgba(234,88,12,.45) !important; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 26px; height: 2px; background: #fff; border-radius: 2px; transition: .3s; }
+  nav.scrolled .hamburger span { background: #333; }
+
+  @media(max-width:768px) {
+    .hamburger { display: flex; }
+    .nav-links {
+      display: none; flex-direction: column; gap: 0;
+      position: absolute; top: 100%; left: 0; right: 0;
+      background: rgba(255,255,255,.97); backdrop-filter: blur(20px);
+      padding: 16px 0; border-bottom: 2px solid var(--orange);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { color: #222 !important; padding: 12px 32px; font-size: .9rem; border-bottom: 1px solid #f0ede8; }
+    .nav-cta { margin: 12px 32px; text-align: center; }
+  }
+
+  /* ── ABOUT HERO ── */
+  .about-hero {
+    min-height: 65vh;
+    position: relative; overflow: hidden;
+    display: flex; align-items: flex-end;
+    background:
+      linear-gradient(135deg, rgba(29,111,202,0.9) 0%, rgba(22,163,74,0.55) 45%, rgba(234,88,12,0.72) 100%),
+      url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80') center/cover no-repeat;
+  }
+  .about-hero::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 140px;
+    background: linear-gradient(to top, #f9f7f4, transparent);
+  }
+  .about-hero-content {
+    position: relative; z-index: 2;
+    padding: clamp(100px,12vw,160px) clamp(20px,6vw,80px) 80px;
+    max-width: 1300px; margin: 0 auto; width: 100%;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,.18); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.35); border-radius: 50px;
+    padding: 7px 18px; font-size: .78rem; font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase; color: #fff;
+    margin-bottom: 22px; animation: fadeUp .7s ease both;
+  }
+  .hero-badge span { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.4);} }
+  .about-hero-content h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.8rem, 10vw, 8rem);
+    line-height: .92; letter-spacing: .03em; color: #fff;
+    animation: fadeUp .7s .15s ease both;
+  }
+  .about-hero-content h1 em { font-family: 'Playfair Display', serif; font-style: italic; color: #fbbf24; }
+  .about-hero-content .hero-sub {
+    font-size: clamp(.95rem,1.8vw,1.2rem); font-weight: 300; color: rgba(255,255,255,.88);
+    max-width: 500px; line-height: 1.65; margin-top: 18px;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .breadcrumb {
+    position: absolute; top: 88px; left: clamp(20px,6vw,80px); z-index: 3;
+    display: flex; align-items: center; gap: 8px;
+    font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: rgba(255,255,255,.6); animation: fadeUp .6s ease both;
+  }
+  .breadcrumb a { color: rgba(255,255,255,.6); text-decoration: none; transition: color .2s; }
+  .breadcrumb a:hover { color: #fbbf24; }
+  .breadcrumb .bc-sep { color: rgba(255,255,255,.4); }
+  .breadcrumb .bc-current { color: #fbbf24; }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap { overflow: hidden; background: linear-gradient(90deg,var(--blue),var(--green),var(--red),var(--orange)); padding: 14px 0; }
+  .marquee { display: flex; gap: 60px; width: max-content; animation: marquee 30s linear infinite; }
+  .marquee:hover { animation-play-state: paused; }
+  .marquee-item { font-family: 'Bebas Neue'; font-size: 1.1rem; letter-spacing: .2em; color: rgba(255,255,255,.85); white-space: nowrap; }
+  @keyframes marquee { from{transform:translateX(0);}to{transform:translateX(-50%);} }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 16px;
+  }
+  .section-label::before { content:''; width:28px; height:2px; background:linear-gradient(90deg,var(--orange),var(--red)); border-radius:2px; }
+
+  /* ── FOUNDER ── */
+  .founder-wrap { padding: clamp(60px,8vw,100px) clamp(16px,5vw,80px); max-width: 1300px; margin: 0 auto; }
+  .founder-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 52px; align-items: center; }
+  @media(max-width:800px) { .founder-grid { grid-template-columns: 1fr; } }
+
+  .founder-img-wrap {
+    position: relative; border-radius: 28px; overflow: hidden;
+    aspect-ratio: 3/4; box-shadow: 0 30px 70px rgba(0,0,0,.18);
+  }
+  .founder-img-wrap img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+  .founder-img-wrap:hover img { transform:scale(1.04); }
+  .founder-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(29,111,202,.8) 0%, transparent 55%); }
+  .founder-name-tag {
+    position:absolute; bottom:24px; left:24px; right:24px;
+    background:rgba(255,255,255,.16); backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.3); border-radius:18px; padding:20px 22px;
+  }
+  .founder-name-tag h3 { color:#fff; font-family:'Bebas Neue'; font-size:1.6rem; letter-spacing:.06em; }
+  .founder-name-tag p { color:rgba(255,255,255,.75); font-size:.78rem; margin-top:3px; letter-spacing:.1em; text-transform:uppercase; }
+  .founder-tags { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .founder-tag {
+    background:rgba(255,255,255,.2); backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.28); border-radius:50px;
+    padding:4px 12px; font-size:.68rem; font-weight:600; color:#fff;
+    letter-spacing:.08em; text-transform:uppercase;
+  }
+
+  .founder-text h2 {
+    font-family:'Bebas Neue'; font-size:clamp(2.8rem,5vw,4.8rem);
+    line-height:.95; margin-bottom:22px;
+    background:linear-gradient(135deg,var(--blue),var(--green));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .founder-text p { color:#555; line-height:1.8; font-size:.97rem; margin-bottom:16px; }
+  .quote-block {
+    background:rgba(255,255,255,.78); backdrop-filter:blur(12px);
+    border-left:5px solid var(--orange); border-radius:0 18px 18px 0;
+    padding:22px 24px; margin:28px 0; box-shadow:0 6px 28px rgba(234,88,12,.1);
+  }
+  .quote-block p { font-style:italic; font-size:1.1rem; color:#333; line-height:1.7; margin:0; }
+  .quote-block cite { font-size:.78rem; color:var(--orange); font-weight:700; letter-spacing:.1em; text-transform:uppercase; display:block; margin-top:12px; font-style:normal; }
+  .highlight { border-left:4px solid var(--green); padding:16px 20px; background:linear-gradient(to right,rgba(22,163,74,.08),transparent); border-radius:0 14px 14px 0; font-size:.95rem; color:#2d6a3f; font-weight:500; line-height:1.7; margin-top:20px; }
+
+  /* ── VISION / MISSION ── */
+  .vm-section {
+    position:relative; overflow:hidden;
+    background:
+      linear-gradient(to right, rgba(0,0,0,.82) 0%, rgba(29,111,202,.5) 50%, rgba(0,0,0,.72) 100%),
+      url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80') center/cover no-repeat fixed;
+    padding:clamp(60px,8vw,100px) clamp(16px,5vw,80px);
+  }
+  .vm-inner { max-width:1300px; margin:0 auto; }
+  .vm-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:32px; }
+  @media(max-width:768px) { .vm-grid { grid-template-columns:1fr; } }
+  .vm-card {
+    background:rgba(255,255,255,.12); backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.22); border-radius:24px;
+    padding:36px 30px; transition:background .3s,transform .3s,border-color .3s;
+  }
+  .vm-card:hover { background:rgba(255,255,255,.22); transform:translateY(-6px); border-color:rgba(255,255,255,.48); }
+  .vm-card .vm-icon { font-size:2.8rem; margin-bottom:16px; display:block; }
+  .vm-card .vm-bar { width:40px; height:3px; border-radius:3px; margin-bottom:14px; }
+  .vm-card h3 { font-family:'Bebas Neue'; font-size:2rem; letter-spacing:.06em; color:#fff; margin-bottom:14px; }
+  .vm-card p { color:rgba(255,255,255,.82); line-height:1.75; font-size:1rem; }
+
+  /* ── VALUES ── */
+  .values-section { background:linear-gradient(160deg,#fff 0%,#f0f9ff 40%,#fef9ee 100%); padding:clamp(60px,8vw,100px) clamp(16px,5vw,80px); }
+  .values-inner { max-width:1300px; margin:0 auto; }
+  .values-header { display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-bottom:48px; align-items:end; }
+  @media(max-width:768px) { .values-header { grid-template-columns:1fr; } }
+  .values-header h2 { font-family:'Bebas Neue'; font-size:clamp(2.8rem,5.5vw,5rem); line-height:1; background:linear-gradient(135deg,var(--red),var(--orange)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .values-header p { color:#666; line-height:1.7; font-size:.97rem; }
+  .values-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  @media(max-width:900px) { .values-grid { grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:500px) { .values-grid { grid-template-columns:1fr; } }
+  .val-card {
+    background:rgba(255,255,255,.78); backdrop-filter:blur(10px);
+    border:1.5px solid rgba(255,255,255,.9); border-radius:20px;
+    padding:24px 20px; position:relative; overflow:hidden;
+    box-shadow:0 4px 20px rgba(0,0,0,.06);
+    transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .val-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; border-radius:4px 4px 0 0; }
+  .val-card.vb::before { background:linear-gradient(90deg,var(--blue),#60a5fa); }
+  .val-card.vg::before { background:linear-gradient(90deg,var(--green),#4ade80); }
+  .val-card.vr::before { background:linear-gradient(90deg,var(--red),#f87171); }
+  .val-card.vo::before { background:linear-gradient(90deg,var(--orange),#fb923c); }
+  .val-card:hover { transform:translateY(-6px); box-shadow:0 18px 42px rgba(0,0,0,.13); border-color:transparent; }
+  .val-card .vi { font-size:2rem; margin-bottom:12px; }
+  .val-card h4 { font-weight:700; font-size:.97rem; margin-bottom:7px; }
+  .val-card p { font-size:.8rem; color:#777; line-height:1.6; }
+  .val-card.wide { grid-column:span 2; }
+  @media(max-width:900px){ .val-card.wide { grid-column:span 1; } }
+
+  /* ── WHY US ── */
+  .why-wrap { padding:clamp(60px,8vw,100px) clamp(16px,5vw,80px); max-width:1300px; margin:0 auto; }
+  .why-title { font-family:'Bebas Neue'; font-size:clamp(2.8rem,5.5vw,5rem); line-height:1; margin-bottom:40px; }
+  .why-title span { background:linear-gradient(135deg,var(--blue),var(--orange)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  @media(max-width:768px) { .why-grid { grid-template-columns:1fr; } }
+  .why-card {
+    border-radius:24px; overflow:hidden; position:relative;
+    aspect-ratio:4/5; box-shadow:0 12px 40px rgba(0,0,0,.16);
+    transition:transform .3s,box-shadow .3s;
+  }
+  .why-card:hover { transform:translateY(-8px); box-shadow:0 26px 60px rgba(0,0,0,.24); }
+  .why-card img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+  .why-card:hover img { transform:scale(1.07); }
+  .why-overlay { position:absolute; inset:0; }
+  .why-body { position:absolute; bottom:0; left:0; right:0; padding:28px 24px; }
+  .why-num { font-family:'Bebas Neue'; font-size:3.5rem; color:rgba(255,255,255,.16); line-height:1; display:block; margin-bottom:-6px; }
+  .why-body h3 { font-family:'Bebas Neue'; font-size:1.6rem; color:#fff; letter-spacing:.04em; margin-bottom:8px; }
+  .why-body p { font-size:.82rem; color:rgba(255,255,255,.78); line-height:1.55; }
+
+  /* ── COMMUNITY ── */
+  .community-section {
+    background:linear-gradient(160deg,#0f172a 0%,#14532d 55%,#1c0a00 100%);
+    padding:clamp(60px,8vw,100px) clamp(16px,5vw,80px);
+    position:relative; overflow:hidden;
+  }
+  .community-section::before {
+    content:''; position:absolute;
+    width:500px; height:500px; border-radius:50%;
+    background:radial-gradient(circle,rgba(22,163,74,.2) 0%,transparent 70%);
+    bottom:-150px; left:-150px; pointer-events:none;
+  }
+  .community-inner { max-width:1300px; margin:0 auto; position:relative; z-index:1; }
+  .community-section .section-label { color:#4ade80; }
+  .community-section .section-label::before { background:linear-gradient(90deg,#4ade80,#60a5fa); }
+  .com-title { font-family:'Bebas Neue'; font-size:clamp(2.5rem,5vw,4.5rem); color:#fff; line-height:1.02; margin-bottom:32px; }
+  .com-title em { font-family:'Playfair Display'; font-style:italic; color:#4ade80; }
+  .com-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  @media(max-width:768px){ .com-grid { grid-template-columns:1fr; } }
+  .com-list { list-style:none; }
+  .com-list li {
+    display:flex; align-items:flex-start; gap:16px;
+    padding:18px 20px; margin-bottom:12px; border-radius:16px;
+    background:rgba(255,255,255,.07); backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.1);
+    transition:background .25s,border-color .25s,transform .2s;
+  }
+  .com-list li:hover { background:rgba(255,255,255,.15); border-color:rgba(255,255,255,.25); transform:translateX(6px); }
+  .com-list li .li-ico { font-size:1.5rem; flex-shrink:0; }
+  .com-list li h4 { color:#fff; font-weight:600; font-size:.95rem; margin-bottom:4px; }
+  .com-list li p { color:rgba(255,255,255,.6); font-size:.8rem; line-height:1.5; }
+
+  .clients-panel {
+    background:rgba(255,255,255,.08); backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.14); border-radius:24px; padding:32px 28px;
+  }
+  .clients-panel h3 { font-family:'Bebas Neue'; font-size:1.9rem; color:#fff; margin-bottom:8px; }
+  .clients-panel > p { color:rgba(255,255,255,.62); font-size:.88rem; margin-bottom:24px; line-height:1.5; }
+  .client-badges { display:flex; flex-wrap:wrap; gap:12px; }
+  .cb {
+    padding:12px 20px; border-radius:50px; font-weight:600; font-size:.88rem;
+    transition:transform .2s,box-shadow .2s;
+  }
+  .cb:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(0,0,0,.25); }
+  .cb-b { background:rgba(29,111,202,.45); border:1.5px solid rgba(147,197,253,.28); color:#bfdbfe; }
+  .cb-g { background:rgba(22,163,74,.45); border:1.5px solid rgba(134,239,172,.28); color:#bbf7d0; }
+  .cb-r { background:rgba(220,38,38,.45); border:1.5px solid rgba(252,165,165,.28); color:#fecaca; }
+  .cb-o { background:rgba(234,88,12,.45); border:1.5px solid rgba(253,186,116,.28); color:#fed7aa; }
+  .cp-note { margin-top:20px; padding-top:18px; border-top:1px solid rgba(255,255,255,.1); font-size:.8rem; color:rgba(255,255,255,.42); line-height:1.6; font-style:italic; }
+
+  /* ── CONTACT ── */
+  .contact-hero {
+    position:relative; overflow:hidden; min-height:480px; display:flex; align-items:center;
+    background:
+      linear-gradient(to right,rgba(29,111,202,.92) 0%,rgba(220,38,38,.6) 50%,rgba(234,88,12,.75) 100%),
+      url('https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=1600&q=80') center/cover no-repeat;
+  }
+  .contact-inner { position:relative; z-index:2; max-width:1300px; margin:0 auto; padding:80px clamp(16px,5vw,80px); width:100%; }
+  .contact-inner h2 { font-family:'Bebas Neue'; font-size:clamp(2.8rem,6vw,5.5rem); color:#fff; margin-bottom:8px; line-height:1; }
+  .contact-inner > p { color:rgba(255,255,255,.8); font-size:1rem; margin-bottom:42px; }
+  .contact-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  @media(max-width:1000px){ .contact-cards { grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:540px){ .contact-cards { grid-template-columns:1fr; } }
+  .cc {
+    background:rgba(255,255,255,.15); backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.28); border-radius:18px; padding:24px 20px;
+    transition:background .25s,border-color .25s,transform .25s;
+  }
+  .cc:hover { background:rgba(255,255,255,.26); border-color:rgba(255,255,255,.58); transform:translateY(-4px); }
+  .cc-top { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .cc-ico { font-size:1.5rem; }
+  .cc-lbl { font-size:.7rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:rgba(255,255,255,.6); }
+  .cc p { color:#fff; font-size:.9rem; line-height:1.6; font-weight:500; }
+
+  /* ── FOOTER ── */
+  footer { background:#0a0a0a; padding:40px clamp(16px,5vw,80px) 28px; }
+  .footer-inner { max-width:1300px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:20px; }
+  .footer-logo { font-family:'Bebas Neue'; font-size:1.8rem; letter-spacing:.1em; background:linear-gradient(90deg,var(--blue),var(--green),var(--orange)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-decoration:none; }
+  .footer-inner p { color:#555; font-size:.82rem; }
+  .footer-tags { display:flex; gap:8px; flex-wrap:wrap; }
+  .ftag { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:50px; padding:5px 14px; font-size:.72rem; color:#666; }
+  .fdiv { border:none; border-top:1px solid #1a1a1a; margin:20px 0; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);} }
+  .reveal { opacity:0; transform:translateY(32px); transition:opacity .65s ease,transform .65s ease; }
+  .reveal.in-view { opacity:1; transform:none; }
+  .d1{transition-delay:.1s;} .d2{transition-delay:.2s;} .d3{transition-delay:.3s;} .d4{transition-delay:.4s;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="onpoint-printers.html" class="nav-logo">ON POINT PRINTERS</a>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="onpoint-printers.html">Home</a>
+    <a href="#" class="active">About</a>
+    <a href="onpoint-printers.html#services">Services</a>
+    <a href="onpoint-printers.html#market">Clients</a>
+    <a href="#contact" class="nav-cta">Get a Quote</a>
+  </div>
+</nav>
+
+<!-- ABOUT HERO -->
+<div class="about-hero">
+  <div class="breadcrumb">
+    <a href="onpoint-printers.html">Home</a>
+    <span class="bc-sep">›</span>
+    <span class="bc-current">About Us</span>
+  </div>
+  <div class="about-hero-content">
+    <div class="hero-badge"><span></span>Our Story · Our People · Our Purpose</div>
+    <h1>ABOUT <em>Us</em></h1>
+    <p class="hero-sub">A community-rooted printing company born from a simple belief — quality services should be accessible to everyone, right here at home.</p>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span class="marquee-item">FOUNDED IN OLIFANTSHOEK</span><span class="marquee-item">·</span>
+    <span class="marquee-item">100% BLACK FEMALE OWNED</span><span class="marquee-item">·</span>
+    <span class="marquee-item">COMMUNITY DRIVEN</span><span class="marquee-item">·</span>
+    <span class="marquee-item">YOUTH EMPOWERMENT</span><span class="marquee-item">·</span>
+    <span class="marquee-item">NORTHERN CAPE</span><span class="marquee-item">·</span>
+    <span class="marquee-item">SKILLS DEVELOPMENT</span><span class="marquee-item">·</span>
+    <span class="marquee-item">JOB CREATION</span><span class="marquee-item">·</span>
+    <span class="marquee-item">QUALITY PRINTING</span><span class="marquee-item">·</span>
+    <span class="marquee-item">FOUNDED IN OLIFANTSHOEK</span><span class="marquee-item">·</span>
+    <span class="marquee-item">100% BLACK FEMALE OWNED</span><span class="marquee-item">·</span>
+    <span class="marquee-item">COMMUNITY DRIVEN</span><span class="marquee-item">·</span>
+    <span class="marquee-item">YOUTH EMPOWERMENT</span><span class="marquee-item">·</span>
+    <span class="marquee-item">NORTHERN CAPE</span><span class="marquee-item">·</span>
+    <span class="marquee-item">SKILLS DEVELOPMENT</span><span class="marquee-item">·</span>
+    <span class="marquee-item">JOB CREATION</span><span class="marquee-item">·</span>
+    <span class="marquee-item">QUALITY PRINTING</span>
+  </div>
+</div>
+
+<!-- FOUNDER -->
+<div class="founder-wrap">
+  <div class="founder-grid">
+    <div class="founder-img-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80" alt="Founder" loading="lazy">
+      <div class="founder-overlay"></div>
+      <div class="founder-name-tag">
+        <h3>Zandra Olivia Manaela</h3>
+        <p>Founder &amp; Director</p>
+        <div class="founder-tags">
+          <span class="founder-tag">Entrepreneur</span>
+          <span class="founder-tag">Community Leader</span>
+          <span class="founder-tag">Youth Mentor</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="founder-text reveal d2">
+      <div class="section-label">Meet the Founder</div>
+      <h2>DRIVEN BY COMMUNITY,<br>BUILT WITH PURPOSE</h2>
+      <p>On Point Printers (Pty) Ltd is a 100% black female-owned printing and branding company based in Olifantshoek, Northern Cape. Founded by a young, passionate, and community-driven entrepreneur, Ms Zandra Olivia Manaela, with the vision of bringing affordable, high-quality printing services directly to the local community.</p>
+      <p>Before the establishment of On Point Printers, residents and small businesses were required to travel to distant towns for basic printing services — resulting in unnecessary costs and delays. On Point Printers was created to solve that challenge, delivering professional, reliable, and cost-effective solutions locally.</p>
+      <div class="quote-block">
+        <p>"I started On Point Printers so that our community no longer has to travel far for basic printing. We bring quality, jobs and dignity — right here at home."</p>
+        <cite>— Zandra Olivia Manaela, Founder</cite>
+      </div>
+      <div class="highlight">
+        In addition to service delivery, the company plays an important role in job creation and skills development, especially for unemployed youth within the Gamagara area.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VISION & MISSION -->
+<div class="vm-section">
+  <div class="vm-inner">
+    <div class="section-label reveal" style="color:#60a5fa;">Our Direction</div>
+    <div class="vm-grid">
+      <div class="vm-card reveal d1">
+        <span class="vm-icon">👁️</span>
+        <div class="vm-bar" style="background:linear-gradient(90deg,var(--blue),#60a5fa);"></div>
+        <h3>OUR VISION</h3>
+        <p>To become a leading community-based printing and branding company in the Northern Cape, recognized for quality, innovation, customer service, and youth empowerment.</p>
+      </div>
+      <div class="vm-card reveal d2">
+        <span class="vm-icon">🎯</span>
+        <div class="vm-bar" style="background:linear-gradient(90deg,var(--orange),#fb923c);"></div>
+        <h3>OUR MISSION</h3>
+        <p>On Point Printers is committed to providing reliable, professional, and affordable printing services while creating positive change through employment and quality service. The company supports local businesses and institutions by delivering high-quality work with honesty, care, and efficiency.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CORE VALUES -->
+<div class="values-section">
+  <div class="values-inner">
+    <div class="values-header">
+      <div>
+        <div class="section-label reveal">Our DNA</div>
+        <h2 class="reveal d1">WHAT WE<br>STAND FOR</h2>
+      </div>
+      <p class="reveal d2">Seven non-negotiable principles that guide every print job, every client relationship and every community initiative we undertake.</p>
+    </div>
+    <div class="values-grid">
+      <div class="val-card vb reveal"><div class="vi">🤝</div><h4>Respect</h4><p>For clients, employees and the broader community — in every interaction.</p></div>
+      <div class="val-card vg reveal d1"><div class="vi">⚡</div><h4>Empowerment</h4><p>Creating real economic opportunities for unemployed youth in Gamagara.</p></div>
+      <div class="val-card vr reveal d2"><div class="vi">🔹</div><h4>Integrity</h4><p>Transparent and fair business conduct — no compromise, ever.</p></div>
+      <div class="val-card vo reveal d3"><div class="vi">📋</div><h4>Accountability</h4><p>We own our work, our promises and our impact on this community.</p></div>
+      <div class="val-card vb reveal"><div class="vi">⏱️</div><h4>Efficiency</h4><p>On time, every time — with quality that speaks louder than deadlines.</p></div>
+      <div class="val-card vg reveal d1"><div class="vi">📐</div><h4>Best Practice</h4><p>Professional industry standards built into every single project.</p></div>
+      <div class="val-card vr wide reveal d2"><div class="vi">❤️</div><h4>Community First</h4><p>Serving local needs with excellence, passion and genuine care for the people around us. This is not just a value — it's our entire reason for existing.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY CHOOSE US -->
+<div class="why-wrap">
+  <div class="section-label reveal">Why On Point</div>
+  <h2 class="why-title reveal d1">WHY OUR <span>COMMUNITY</span><br>CHOOSES US</h2>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <img src="https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?w=600&q=80" alt="Local first" loading="lazy">
+      <div class="why-overlay" style="background:linear-gradient(to top,rgba(29,111,202,.9) 0%,rgba(0,0,0,.1) 55%,transparent 100%);"></div>
+      <div class="why-body"><span class="why-num">01</span><h3>LOCAL FIRST</h3><p>Based right in Olifantshoek — no more long trips to distant towns for quality printing.</p></div>
+    </div>
+    <div class="why-card reveal d1">
+      <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=600&q=80" alt="Youth empowerment" loading="lazy">
+      <div class="why-overlay" style="background:linear-gradient(to top,rgba(22,163,74,.9) 0%,rgba(0,0,0,.1) 55%,transparent 100%);"></div>
+      <div class="why-body"><span class="why-num">02</span><h3>YOUTH EMPOWERMENT</h3><p>Hiring and training local youth — building skills and futures for Gamagara's next generation.</p></div>
+    </div>
+    <div class="why-card reveal d2">
+      <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&q=80" alt="Black female owned" loading="lazy">
+      <div class="why-overlay" style="background:linear-gradient(to top,rgba(234,88,12,.9) 0%,rgba(0,0,0,.1) 55%,transparent 100%);"></div>
+      <div class="why-body"><span class="why-num">03</span><h3>100% BLACK FEMALE OWNED</h3><p>Proudly transformed and community-driven — setting a standard for inclusive entrepreneurship.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- COMMUNITY & CLIENTS -->
+<div class="community-section">
+  <div class="community-inner">
+    <div class="section-label reveal">Social Impact</div>
+    <div class="com-grid" style="margin-top:12px;">
+      <div>
+        <h2 class="com-title reveal d1">EMPLOYMENT &amp;<br><em>Community</em><br>DEVELOPMENT</h2>
+        <ul class="com-list">
+          <li class="reveal d1"><span class="li-ico">👥</span><div><h4>Job Creation</h4><p>Employment opportunities for unemployed youth in the Gamagara area.</p></div></li>
+          <li class="reveal d2"><span class="li-ico">🛠️</span><div><h4>Skills Development</h4><p>Training staff in printing, graphic design and professional business operations.</p></div></li>
+          <li class="reveal d3"><span class="li-ico">🧭</span><div><h4>Youth Mentorship</h4><p>Empowerment initiatives that inspire and develop the next generation of entrepreneurs.</p></div></li>
+          <li class="reveal d4"><span class="li-ico">🏘️</span><div><h4>Community Upliftment</h4><p>Accessible services that keep community spending local and raise quality of life.</p></div></li>
+        </ul>
+      </div>
+      <div class="reveal d2">
+        <div class="clients-panel">
+          <h3>📌 NOTABLE CLIENTS</h3>
+          <p>On Point Printers has proudly delivered quality work to clients including:</p>
+          <div class="client-badges">
+            <span class="cb cb-b">⛏️ Afrimat Iron Ore</span>
+            <span class="cb cb-g">☀️ Solar Kathu</span>
+            <span class="cb cb-r">🏔️ Beeshoek Mine</span>
+            <span class="cb cb-o">🏢 Reisa</span>
+          </div>
+          <p class="cp-note">We partner with mining companies, schools, churches and local businesses to keep the Northern Cape connected — and printing beautifully.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-hero" id="contact">
+  <div class="contact-inner">
+    <div class="section-label" style="color:#fb923c;">We're Local</div>
+    <h2>GET IN TOUCH —<br>WE'RE RIGHT HERE</h2>
+    <p>Visit us in Olifantshoek or reach out — we respond fast and we're always ready to help.</p>
+    <div class="contact-cards">
+      <div class="cc"><div class="cc-top"><span class="cc-ico">📍</span><span class="cc-lbl">Address</span></div><p>1830 Protea Street, Makalani<br>Olifantshoek, Northern Cape</p></div>
+      <div class="cc"><div class="cc-top"><span class="cc-ico">📞</span><span class="cc-lbl">Phone</span></div><p>062 330 1075<br>084 746 4627</p></div>
+      <div class="cc"><div class="cc-top"><span class="cc-ico">✉️</span><span class="cc-lbl">Email</span></div><p>nconpoint.projects<br>@gmail.com</p></div>
+      <div class="cc"><div class="cc-top"><span class="cc-ico">📲</span><span class="cc-lbl">Social</span></div><p>@onpointprinters<br><span style="font-size:.78rem;color:rgba(255,255,255,.5);">Coming soon</span></p></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="onpoint-printers.html" class="footer-logo">ON POINT PRINTERS</a>
+      <p style="margin-top:6px;">1830 Protea St · Olifantshoek · Northern Cape</p>
+    </div>
+    <div class="footer-tags">
+      <span class="ftag">100% Black Female Owned</span>
+      <span class="ftag">Proudly South African</span>
+      <span class="ftag">Community Rooted</span>
+    </div>
+  </div>
+  <hr class="fdiv">
+  <div style="max-width:1300px;margin:0 auto;text-align:center;">
+    <p style="color:#444;font-size:.78rem;">© 2025 On Point Printers (Pty) Ltd · All rights reserved</p>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+  function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
